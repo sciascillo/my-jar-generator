@@ -322,6 +322,12 @@
     box-shadow:0 2px 5px rgba(0,0,0,.12)}
   body[data-overflow="liquid"] .cell.level-5 .drips i:nth-child(1){height:72px}
   body[data-overflow="liquid"] .cell.level-5 .drips i:nth-child(2){height:86px}
+  /* === slime canvas v4: simulated drips, droplets, ripples === */
+  .slime{position:absolute;left:50%;top:-20px;transform:translateX(-50%);width:118px;height:142px;
+    z-index:5;pointer-events:none;display:none}
+  .cell.level-5 .slime{display:block}
+  body[data-overflow="lid"] .cell.level-5 .slime{display:none}
+  .cell.level-5 .foam,.cell.level-5 .drips,.cell.level-5 .puddle{display:none!important}
   @media(max-width:1180px){main{grid-template-columns:1fr 1fr}.board-panel{grid-column:1/-1;order:-1}}
   @media(max-width:680px){main{grid-template-columns:1fr;padding:12px}.logo h1{font-size:24px}
     #boardTitle{font-size:24px}.jar-wrap{width:68px}.quick{display:none}}
@@ -760,6 +766,7 @@ function render(){
           <div class="liquid" style="height:${jar.level*20}%;--c1:${shade(c,-28)};--c2:${shade(c,42)}"><span class="wave"></span><span class="wave w2"></span><span class="spark s1">✦</span><span class="spark s2">✦</span><span class="spark s3">✦</span><i></i><i></i><i></i><i></i></div>
           <div class="shine"></div><div class="shine2"></div>
         </div>
+        <canvas class="slime" width="236" height="284" aria-hidden="true"></canvas>
         <div class="puddle" style="--c1:${c}"></div>
         <div class="leak" style="--c1:${c}"></div>
         <div class="cross"></div>
@@ -812,6 +819,169 @@ function render(){
     state.jars.push({label:"New Jar",level:0,crossed:false,broken:false}); pop(1); render();
   });
   grid.appendChild(tile);
+  initSlime();
+}
+/*SLIME-BEGIN*/
+/* Simulated slime overflow v5: spring strands with necking, growing/detaching droplets
+   with satellites, splash crowns, morphing puddle with ripples, glossy dome.
+   Canvas overlay per overflowing jar; physics runs only while a jar overflows. */
+function makeSlime(color){
+  return { color, t:Math.random()*10, ripples:[], splashes:[],
+    strands:[
+      {x:-39,w:8.4,base:58,len:58,vel:0,phase:0.0,drop:null},
+      {x:-20,w:6.5,base:34,len:34,vel:0,phase:1.4,drop:null},
+      {x:0,  w:8.0,base:44,len:44,vel:0,phase:2.6,drop:null},
+      {x:20, w:6.0,base:28,len:28,vel:0,phase:3.8,drop:null},
+      {x:39, w:8.8, base:66,len:66,vel:0,phase:5.0,drop:null}
+    ]};
+}
+function drawSlime(ctx,s,dt){
+  const W=118,H=142,CX=59,RIM=34,BOTTOM=124;
+  s.t+=dt;
+  ctx.clearRect(0,0,W,H);
+  const c=s.color, light=shade(c,72), mid=shade(c,26), dark=shade(c,-38);
+  /* morphing puddle */
+  const pw=42+Math.sin(s.t*1.3)*2.6;
+  let g=ctx.createRadialGradient(CX-15,BOTTOM+3,4,CX,BOTTOM+7,pw+8);
+  g.addColorStop(0,light); g.addColorStop(.5,c); g.addColorStop(1,dark);
+  ctx.globalAlpha=.85; ctx.fillStyle=g; ctx.beginPath();
+  for(let i=0;i<=28;i++){
+    const a=i/28*Math.PI*2;
+    const rr=pw*(1+.07*Math.sin(a*3+s.t*1.7)+.045*Math.sin(a*5-s.t*2.3));
+    const px=CX+Math.cos(a)*rr, py=BOTTOM+7+Math.sin(a)*8.6*(1+.1*Math.sin(a*4+s.t*2));
+    i?ctx.lineTo(px,py):ctx.moveTo(px,py);
+  }
+  ctx.closePath(); ctx.fill(); ctx.globalAlpha=1;
+  ctx.fillStyle="rgba(255,255,255,.7)";
+  ctx.beginPath(); ctx.ellipse(CX-19+Math.sin(s.t*.9)*3,BOTTOM+4,16,3.1,-.08,0,7); ctx.fill();
+  s.ripples=s.ripples.filter(r=>r.a>0.02);
+  s.ripples.forEach(r=>{
+    r.r+=dt*30; r.a-=dt*.85;
+    ctx.strokeStyle=`rgba(255,255,255,${Math.max(0,r.a)})`; ctx.lineWidth=1.7;
+    ctx.beginPath(); ctx.ellipse(r.x,BOTTOM+7,r.r,r.r*.23,0,0,7); ctx.stroke();
+    ctx.strokeStyle=`rgba(255,255,255,${Math.max(0,r.a*.55)})`;
+    ctx.beginPath(); ctx.ellipse(r.x,BOTTOM+7,r.r*.62,r.r*.15,0,0,7); ctx.stroke();
+  });
+  /* splash particles */
+  s.splashes=s.splashes.filter(p=>p.y<BOTTOM+8);
+  s.splashes.forEach(p=>{
+    p.vy+=560*dt; p.x+=p.vx*dt; p.y+=p.vy*dt;
+    ctx.fillStyle=c;
+    ctx.beginPath(); ctx.ellipse(p.x,p.y,p.r*.8,p.r*1.25,0,0,7); ctx.fill();
+    ctx.fillStyle="rgba(255,255,255,.85)";
+    ctx.beginPath(); ctx.arc(p.x-p.r*.3,p.y-p.r*.45,p.r*.32,0,7); ctx.fill();
+  });
+  /* strands with necking profile */
+  s.strands.forEach(st=>{
+    const target=st.base+Math.sin(s.t*1.05+st.phase)*14+Math.sin(s.t*2.7+st.phase*2)*3;
+    st.vel+=((target-st.len)*20-st.vel*6.5)*dt;
+    st.len+=st.vel*dt*3.4;
+    const stretch=Math.max(0,(st.len-st.base)/26);      // 0 relaxed .. ~1 stretched
+    const x=CX+st.x, top=RIM-5, tipY=top+st.len;
+    const sway=Math.sin(s.t*1.5+st.phase)*2.4;
+    const grad=ctx.createLinearGradient(x-st.w,0,x+st.w,0);
+    grad.addColorStop(0,light); grad.addColorStop(.34,mid); grad.addColorStop(.72,c); grad.addColorStop(1,dark);
+    ctx.fillStyle=grad; ctx.beginPath();
+    const N=14, pts=[];
+    for(let i=0;i<=N;i++){
+      const f=i/N;
+      /* width profile: wide at rim, necking in the middle when stretched, bulb at tip */
+      let w=st.w*(1-.34*f)*(1-stretch*.42*Math.sin(Math.PI*Math.min(1,f*1.15)));
+      w+=st.w*.34*Math.pow(Math.max(0,f-.82)/.18,2);     // tip bulb
+      pts.push({f,w,cx:x+sway*f*f,y:top+st.len*f});
+    }
+    pts.forEach((p,i)=>{ const px=p.cx-p.w; i?ctx.lineTo(px,p.y):ctx.moveTo(px,p.y); });
+    for(let i=N;i>=0;i--){ const p=pts[i]; ctx.lineTo(p.cx+p.w,p.y); }
+    ctx.closePath(); ctx.fill();
+    /* glossy streak following the neck */
+    ctx.strokeStyle="rgba(255,255,255,.8)"; ctx.lineWidth=2.7; ctx.lineCap="round";
+    ctx.beginPath();
+    pts.forEach((p,i)=>{
+      const px=p.cx-p.w*.44;
+      i?ctx.lineTo(px,p.y):ctx.moveTo(px,Math.max(top+7,p.y));
+    });
+    ctx.stroke();
+    ctx.fillStyle="rgba(255,255,255,.9)";
+    ctx.beginPath(); ctx.ellipse(x+sway-st.w*.2,tipY+1,2.1,3.1,-.4,0,7); ctx.fill();
+    /* droplet: grows, stretches on a thinning neck, detaches with a satellite, falls, splashes */
+    const cycle=(s.t*.3+st.phase*.31)%1;
+    if(cycle<.6){
+      const grow=cycle/.6, r=2+grow*6.4;
+      const dy=tipY+3+grow*grow*11, elong=1+grow*grow*.85;
+      if(grow>.55){ /* thinning neck */
+        ctx.strokeStyle=c; ctx.lineWidth=Math.max(1.2,4.4-(grow-.55)*8);
+        ctx.beginPath(); ctx.moveTo(x+sway,tipY+2); ctx.lineTo(x+sway,dy-r*.7); ctx.stroke();
+      }
+      ctx.fillStyle=c;
+      ctx.beginPath(); ctx.ellipse(x+sway,dy,r*.84,r*elong,0,0,7); ctx.fill();
+      ctx.fillStyle="rgba(255,255,255,.85)";
+      ctx.beginPath(); ctx.ellipse(x+sway-r*.3,dy-r*.42,r*.27,r*.42,-.4,0,7); ctx.fill();
+    } else {
+      if(!st.drop) st.drop={y:tipY+15,vy:16,x:x+sway,sat:0};
+      const d=st.drop;
+      d.vy+=680*dt; d.y+=d.vy*dt;
+      const elong=1+Math.min(.9,d.vy/420);
+      if(d.y>=BOTTOM+3){
+        s.ripples.push({x:d.x,r:4.5,a:.8});
+        for(let k=0;k<6;k++) s.splashes.push({
+          x:d.x+(Math.random()-.5)*7, y:BOTTOM+3,
+          vx:(Math.random()-.5)*62, vy:-(46+Math.random()*66), r:1.5+Math.random()*1.9});
+        st.drop=null;
+      } else {
+        ctx.fillStyle=c;
+        ctx.beginPath(); ctx.ellipse(d.x,d.y,5.2,6.6*elong,0,0,7); ctx.fill();
+        ctx.fillStyle="rgba(255,255,255,.85)";
+        ctx.beginPath(); ctx.ellipse(d.x-1.7,d.y-2.8,1.5,2.5,-.4,0,7); ctx.fill();
+        if(d.vy>150){ /* satellite droplet trailing above */
+          ctx.fillStyle=c;
+          ctx.beginPath(); ctx.ellipse(d.x+1.2,d.y-11-Math.min(7,d.vy/60),2.1,2.9,0,0,7); ctx.fill();
+        }
+      }
+    }
+    if(cycle<.05) st.drop=null;
+  });
+  /* glossy dome with uneven lobes dripping over the rim */
+  const domeGrad=ctx.createLinearGradient(0,RIM-26,0,RIM+13);
+  domeGrad.addColorStop(0,light); domeGrad.addColorStop(.55,mid); domeGrad.addColorStop(1,dark);
+  ctx.fillStyle=domeGrad; ctx.beginPath();
+  ctx.moveTo(CX-41,RIM+5);
+  ctx.bezierCurveTo(CX-44,RIM-11,CX-30,RIM-16,CX-20,RIM-19+Math.sin(s.t*1.7)*1.7);
+  ctx.bezierCurveTo(CX-10,RIM-28,CX+8,RIM-28,CX+17,RIM-20+Math.cos(s.t*1.5)*1.7);
+  ctx.bezierCurveTo(CX+31,RIM-17,CX+44,RIM-10,CX+41,RIM+5);
+  ctx.bezierCurveTo(CX+34,RIM+12,CX+24,RIM+6,CX+14,RIM+11);
+  ctx.bezierCurveTo(CX+4,RIM+15,CX-8,RIM+7,CX-18,RIM+11);
+  ctx.bezierCurveTo(CX-29,RIM+15,CX-38,RIM+11,CX-41,RIM+5);
+  ctx.closePath(); ctx.fill();
+  [[-31,8.5],[-11,10.5],[11,9.5],[31,8]].forEach(([dx,r],i)=>{
+    ctx.beginPath();
+    ctx.arc(CX+dx,RIM-6+Math.sin(s.t*1.9+i*1.7)*1.9,r,0,7); ctx.fill();
+  });
+  ctx.fillStyle="rgba(255,255,255,.85)";
+  [[-27,-19,11,3.6],[3,-24,13,4],[27,-15,8,3],[-38,-6,5,2]].forEach(([dx,dy,rx,ry])=>{
+    ctx.beginPath(); ctx.ellipse(CX+dx,RIM+dy,rx,ry,-.35,0,7); ctx.fill();
+  });
+  ctx.fillStyle="rgba(255,255,255,.95)";
+  [[-17,-13],[15,-17],[36,-7],[-4,-9]].forEach(([dx,dy])=>{
+    ctx.beginPath(); ctx.arc(CX+dx,RIM+dy,1.8,0,7); ctx.fill();
+  });
+}
+/*SLIME-END*/
+let slimeRAF=null;
+function initSlime(){
+  if(slimeRAF) cancelAnimationFrame(slimeRAF);
+  const sims=[];
+  document.querySelectorAll("#grid .cell.level-5 .slime").forEach(cv=>{
+    const idx=[...document.querySelectorAll("#grid .cell")].indexOf(cv.closest(".cell"));
+    sims.push({cv,ctx:cv.getContext("2d"),s:makeSlime(jarColor(Math.max(0,idx)))});
+  });
+  if(!sims.length || document.body.dataset.overflow==="lid") return;
+  let last=performance.now();
+  const frame=now=>{
+    const dt=Math.min(.05,(now-last)/1000); last=now;
+    sims.forEach(({ctx,s})=>{ ctx.setTransform(2,0,0,2,0,0); drawSlime(ctx,s,dt); });
+    slimeRAF=requestAnimationFrame(frame);
+  };
+  slimeRAF=requestAnimationFrame(frame);
 }
 function animateCell(i,overflow){
   const cell=$("#grid").children[i]; if(!cell) return;
@@ -877,6 +1047,7 @@ $("#overflowStyles").addEventListener("click",e=>{
   state.overflow=b.dataset.overflow;
   document.body.dataset.overflow=state.overflow;
   $("#overflowStyles").querySelectorAll(".chip").forEach(x=>x.classList.toggle("active",x===b));
+  initSlime();
 });
 $("#optPct").addEventListener("change",e=>document.body.classList.toggle("show-pct",e.target.checked));
 $("#optCross").addEventListener("change",e=>$("#crossHint").style.display=e.target.checked?"block":"none");
