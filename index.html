@@ -752,7 +752,7 @@ function overflowIcons(){
 }
 function autosave(){
   try{ localStorage.setItem("jar-board",JSON.stringify({
-    t:$("#boardTitle").value,s:$("#boardSub").value,c:state.color,m:state.multi,
+    t:$("#boardTitle").value,s:$("#boardSub").value,c:state.color,m:state.multi,p:state.presetId,
     jars:state.jars.map(j=>[j.label,j.level,j.crossed?1:0,j.broken?1:0])})); }catch(e){}
 }
 function render(){
@@ -997,6 +997,7 @@ function loadPreset(preset){
   setStatus(PRESET_UI[lang].loaded(presetName(preset),preset.labels.length));
 }
 function openPresets(){
+  setStatus("");
   $("#presetTitle").textContent=PRESET_UI[lang].title;
   $("#presetHint").textContent=PRESET_UI[lang].hint;
   const grid=$("#presetGrid"); grid.innerHTML="";
@@ -1317,6 +1318,7 @@ $("#shareBtn").addEventListener("click",async()=>{
         $("#boardTitle").value=saved.t||"My Jars"; $("#boardSub").value=saved.s||"";
         state.color=saved.c||state.color; state.multi=!!saved.m; $("#multiColor").checked=state.multi;
         state.jars=saved.jars.map(([label,level,crossed,broken])=>({label,level,crossed:!!crossed,broken:!!broken}));
+        state.presetId=saved.p||detectPreset(state.jars);
         render(); return;
       }
     }catch(e){}
@@ -1327,17 +1329,29 @@ $("#shareBtn").addEventListener("click",async()=>{
     $("#boardTitle").value=d.t||"My Jars"; $("#boardSub").value=d.s||"";
     state.color=d.c||state.color; state.multi=!!d.m; $("#multiColor").checked=state.multi;
     state.jars=d.jars.map(([label,level,crossed,broken])=>({label,level,crossed:!!crossed,broken:!!broken}));
+    state.presetId=detectPreset(state.jars);
     render();
   }catch(e){ loadTemplate("favorites"); }
 })();
+function detectPreset(jars){
+  for(const preset of PRESETS){
+    if(jars.length!==preset.labels.length) continue;
+    const match=preset.labels.every((label,i)=>{
+      if(jars[i].label===label) return true;
+      return Object.values(LABEL_I18N).some(d=>d[label]===jars[i].label);
+    });
+    if(match) return preset.id;
+  }
+  return null;
+}
 function applyLang(code){
   const prevLang=lang;
   lang=I18N[code]?code:"en";
   if(state.presetId && prevLang!==lang){
     const preset=PRESETS.find(p=>p.id===state.presetId);
     if(preset && state.jars.length===preset.labels.length){
-      const prevDict=LABEL_I18N[prevLang]||{};
-      const untouched=state.jars.every((j,i)=>j.label===((prevDict[preset.labels[i]])||preset.labels[i]));
+      const untouched=state.jars.every((j,i)=>j.label===preset.labels[i]||
+        Object.values(LABEL_I18N).some(d=>d[preset.labels[i]]===j.label));
       if(untouched){
         state.jars.forEach((j,i)=>{ j.label=trLabel(preset.labels[i]); });
         $("#boardTitle").value=preset.emoji+" "+presetName(preset)+" "+preset.emoji;
