@@ -10,6 +10,8 @@
 <meta property="og:image" content="https://sciascillo.github.io/my-jar-generator/assets/og-cover.png">
 <meta property="og:url" content="https://sciascillo.github.io/my-jar-generator/">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/favicon.png">
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
   :root{
@@ -291,46 +293,55 @@
       <svg viewBox="0 0 64 72" aria-hidden="true">
         <defs>
           <linearGradient id="logoLiquid" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#6fd3ff"/><stop offset="1" stop-color="#0d7fd6"/>
+            <stop offset="0" stop-color="#54c8ff"/><stop offset="1" stop-color="#0b83e0"/>
           </linearGradient>
-          <clipPath id="logoClip"><path d="M13 16h38v36c0 9-7 15-19 15S13 61 13 52z"/></clipPath>
+          <linearGradient id="logoLidGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#ffe27a"/><stop offset="1" stop-color="#ffc93d"/>
+          </linearGradient>
+          <clipPath id="logoClip"><path d="M14 18h36v30c0 10-8 17-18 17S14 58 14 48z"/></clipPath>
         </defs>
-        <ellipse cx="32" cy="69" rx="19" ry="3" fill="rgba(20,83,45,.25)"/>
+        <ellipse cx="32" cy="68" rx="18" ry="3" fill="rgba(120,160,140,.35)"/>
         <g id="logoLid">
-          <rect x="15" y="3" width="34" height="10" rx="4" fill="#ffd94d" stroke="#c9971c" stroke-width="2"/>
-          <path d="M21 5v6M27 5v6M33 5v6M39 5v6M45 5v6" stroke="#c9971c" stroke-width="2"/>
+          <rect x="12" y="4" width="40" height="12" rx="6" fill="url(#logoLidGrad)" stroke="#c98a12" stroke-width="2.4"/>
+          <path d="M20 7.5v5M27 7.5v5M34 7.5v5M41 7.5v5M47 7.5v5" stroke="#c98a12" stroke-width="2.6" stroke-linecap="round"/>
         </g>
-        <path d="M13 16h38v36c0 9-7 15-19 15S13 61 13 52z" fill="rgba(255,255,255,.72)" stroke="#5f7f87" stroke-width="2.6"/>
+        <g id="logoSparkles" fill="#ff9e3d">
+          <path d="M56 12l1.6 4.4L62 18l-4.4 1.6L56 24l-1.6-4.4L50 18l4.4-1.6z"/>
+          <path d="M50 7l.9 2.4L53.3 10.3l-2.4.9L50 13.6l-.9-2.4-2.4-.9 2.4-.9z" fill="#ffb35c"/>
+          <path d="M51 22l.8 2.1 2.1.8-2.1.8-.8 2.1-.8-2.1-2.1-.8 2.1-.8z" fill="#ff8a3d"/>
+        </g>
+        <path d="M14 18h36v30c0 10-8 17-18 17S14 58 14 48z" fill="#f2f8f7" stroke="#4d6b73" stroke-width="3"/>
         <g clip-path="url(#logoClip)">
-          <rect id="logoFill" x="11" y="67" width="42" height="0" fill="url(#logoLiquid)"/>
-          <ellipse id="logoWave" cx="32" cy="67" rx="21" ry="3.4" fill="#aee7ff"/>
-          <circle cx="22" cy="52" r="3" fill="#fff" opacity=".85"/>
-          <circle cx="42" cy="44" r="2.2" fill="#fff" opacity=".8"/>
-          <circle cx="36" cy="58" r="1.8" fill="#fff" opacity=".8"/>
+          <rect id="logoFill" x="12" y="65" width="40" height="0" fill="url(#logoLiquid)"/>
+          <ellipse id="logoWave" cx="32" cy="65" rx="19" ry="3" fill="#aee7ff"/>
+          <circle cx="23" cy="54" r="3.2" fill="#fff" opacity=".85"/>
+          <circle cx="42" cy="47" r="2.3" fill="#fff" opacity=".8"/>
         </g>
-        <path d="M18 22c-2 10-2 24 1 36" stroke="rgba(255,255,255,.95)" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path d="M19 24c-2.4 9-2.6 22 .4 33" stroke="rgba(255,255,255,.95)" stroke-width="4.4" fill="none" stroke-linecap="round"/>
         <g id="logoFaceNormal">
-          <circle cx="25" cy="42" r="2.4" fill="#17351c"/><circle cx="39" cy="42" r="2.4" fill="#17351c"/>
-          <circle cx="25.8" cy="41.2" r=".8" fill="#fff"/><circle cx="39.8" cy="41.2" r=".8" fill="#fff"/>
-          <path d="M28 48q4 4 8 0" stroke="#17351c" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-          <ellipse cx="19" cy="47" rx="3.4" ry="2" fill="#ffb3c8" opacity=".85"/>
-          <ellipse cx="45" cy="47" rx="3.4" ry="2" fill="#ffb3c8" opacity=".85"/>
+          <circle cx="25" cy="43" r="3" fill="#17351c"/><circle cx="39" cy="43" r="3" fill="#17351c"/>
+          <circle cx="26" cy="42" r="1" fill="#fff"/><circle cx="40" cy="42" r="1" fill="#fff"/>
+          <circle cx="24" cy="44.4" r=".55" fill="#fff"/><circle cx="38" cy="44.4" r=".55" fill="#fff"/>
+          <path d="M27.5 49q4.5 4.4 9 0" stroke="#17351c" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+          <ellipse cx="18.5" cy="48" rx="3.8" ry="2.2" fill="#ffb3c8"/>
+          <ellipse cx="45.5" cy="48" rx="3.8" ry="2.2" fill="#ffb3c8"/>
         </g>
-        <g id="logoFaceAhegao" style="display:none" transform="translate(0,-5)">
-          <text x="18" y="47" font-size="13">💗</text><text x="36" y="47" font-size="13">💗</text>
-          <path d="M26 50q6-3 12 0q-1 7-6 7t-6-7z" fill="#7a2436"/>
-          <path d="M29 55q3 6 6 0q-3 2-6 0z" fill="#ff8fab"/>
-          <ellipse cx="17" cy="50" rx="4.4" ry="2.6" fill="#ff8fab"/>
-          <ellipse cx="47" cy="50" rx="4.4" ry="2.6" fill="#ff8fab"/>
-          <path d="M14 34l-3-4M50 34l3-4" stroke="#ff5f8f" stroke-width="2.4" stroke-linecap="round"/>
+        <g id="logoFaceAhegao" style="display:none">
+          <path d="M18 33q5-3.4 9-1M38 31.6q4.6-2.6 8.4.6" stroke="#17351c" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          <ellipse cx="24" cy="40" rx="5.6" ry="6.4" fill="#fff" stroke="#17351c" stroke-width="1.4"/>
+          <ellipse cx="41" cy="39" rx="5.2" ry="6" fill="#fff" stroke="#17351c" stroke-width="1.4"/>
+          <circle cx="26.4" cy="40.6" r="3.4" fill="#ff7fa8"/><circle cx="42.8" cy="39.6" r="3.1" fill="#ff7fa8"/>
+          <path d="M26.4 42.2c-1.8-1.5-2.4-2.6-1.5-3.6.7-.8 1.5-.2 1.5.4 0-.6.8-1.2 1.5-.4.9 1 .3 2.1-1.5 3.6z" fill="#fff"/>
+          <path d="M42.8 41.1c-1.6-1.3-2.1-2.3-1.3-3.2.6-.7 1.3-.2 1.3.4 0-.6.7-1.1 1.3-.4.8.9.3 1.9-1.3 3.2z" fill="#fff"/>
+          <path d="M18.6 36.4l-2.6-1.8M19.6 34.6l-2-2.6M46.4 35l2.4-2M45.4 33.4l1.8-2.6" stroke="#17351c" stroke-width="1.5" stroke-linecap="round"/>
+          <ellipse cx="32.5" cy="46.5" rx="5" ry="2.4" fill="#ff9eb8" opacity=".8"/>
+          <path d="M25 51.5q7.5-2.6 14 .4q-3.4 3.4-7.4 3.2q-4.4-.2-6.6-3.6z" fill="#fff" stroke="#17351c" stroke-width="1.2"/>
+          <path d="M30.5 54.4q3.6 1 6.8-.6q.4 5.4-2.8 6.8q-3.4 1.4-4.6-2.2q-.6-2.2.6-4z" fill="#ff7fa8" stroke="#d64f7e" stroke-width="1"/>
+          <path d="M33.8 55q.4 2.6-.4 4.6" stroke="#d64f7e" stroke-width="1" fill="none" stroke-linecap="round"/>
+          <path d="M21 47q.8 3.4-.6 5.4q1.8.6 2.2-1.4q.3-1.8-1.6-4z" fill="#cfeeff" opacity=".95"/>
+          <path d="M45.5 45.6q.7 3-.5 4.8q1.6.5 2-1.2q.3-1.6-1.5-3.6z" fill="#cfeeff" opacity=".95"/>
+          <path d="M27 54.8q.5 2.4-.4 3.8q1.4.4 1.7-1q.2-1.3-1.3-2.8z" fill="#cfeeff" opacity=".95"/>
         </g>
-        <g id="logoLabel" transform="rotate(-4 32 60)">
-          <rect x="17" y="54" width="30" height="13" rx="3" fill="#fff8e6" stroke="#d9b96a" stroke-width="1.4"/>
-          <rect x="19" y="56" width="26" height="9" rx="2" fill="none" stroke="#e8cf8f" stroke-width="1" stroke-dasharray="2.4 1.8"/>
-          <text x="32" y="60.6" text-anchor="middle" font-size="6.4" font-weight="900" fill="#14532d" font-family="'Segoe UI',system-ui,sans-serif">My Jar 💗</text>
-          <text x="32" y="65.4" text-anchor="middle" font-size="4.6" font-weight="700" fill="#7a6a35" font-family="'Segoe UI',system-ui,sans-serif">@sciascillo</text>
-        </g>
-        <text x="50" y="20" font-size="11">✨</text>
       </svg>
     </button>
     <div>
@@ -1107,11 +1118,11 @@ let logoLevel=0;
 $("#logoJar").addEventListener("click",()=>{
   logoLevel = logoLevel>=5 ? 0 : logoLevel+1;
   const fill=$("#logoFill"), wave=$("#logoWave"), lid=$("#logoLid"), btn=$("#logoJar");
-  const hgt=logoLevel*10.4;
-  fill.setAttribute("y",67-hgt); fill.setAttribute("height",hgt);
-  wave.setAttribute("cy",67-hgt);
+  const hgt=logoLevel*9.4;
+  fill.setAttribute("y",65-hgt); fill.setAttribute("height",hgt);
+  wave.setAttribute("cy",65-hgt);
   const over=logoLevel===5;
-  lid.setAttribute("transform",over?"translate(-13,-7) rotate(-26 32 8)":"");
+  lid.setAttribute("transform",over?"translate(-11,-8) rotate(-24 32 10)":"");
   btn.classList.toggle("ahegao",over);
   $("#logoFaceNormal").style.display=over?"none":"";
   $("#logoFaceAhegao").style.display=over?"":"none";
