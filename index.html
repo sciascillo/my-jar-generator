@@ -52,6 +52,9 @@
   .btn:hover{transform:translateY(-1px)}
   .btn.primary{background:linear-gradient(180deg,#79e34a,#45bd2c);color:#fff;border-color:#45bd2c;
     box-shadow:0 6px 16px rgba(69,189,44,.4)}
+  .btn.panzerotto{display:inline-flex;align-items:center;text-decoration:none;color:#5b3a05;
+    background:linear-gradient(180deg,#ffe27a,#ffc93d);border-color:#c98a12;
+    box-shadow:0 6px 16px rgba(201,138,18,.35)}
   main{display:grid;grid-template-columns:320px 1fr 340px;gap:18px;padding:18px;align-items:start;max-width:1720px;margin:0 auto}
   .panel{background:var(--panel);border:2px solid var(--line);border-radius:20px;padding:18px;
     box-shadow:0 12px 30px rgba(46,120,40,.16)}
@@ -398,6 +401,7 @@
   <div class="head-actions">
     <button class="btn" id="clearTop" data-i18n="clear">🧹 Clear Board</button>
     <button class="btn" id="randomTop" data-i18n="random">🔀 Randomize</button>
+    <a class="btn panzerotto" href="https://buymeacoffee.com/sciascillo" target="_blank" rel="noopener">🥟 Buy me a Panzerotto</a>
     <button class="btn primary" id="exportTop" data-i18n="exportShare">🚀 Export &amp; Share</button>
   </div>
 </header>

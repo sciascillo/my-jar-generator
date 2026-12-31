@@ -4,6 +4,8 @@ Fill the jars, make them overflow, export your board as an image or an animated 
 
 A project by **sciascillo** — [GitHub @sciascillo](https://github.com/sciascillo) · [Instagram @sciascillo](https://instagram.com/sciascillo)
 
+[![🥟 Buy me a Panzerotto](https://img.shields.io/badge/%F0%9F%A5%9F-Buy_me_a_Panzerotto-45BD2C?style=for-the-badge)](https://buymeacoffee.com/sciascillo)
+
 Intense green slime background with rising bubbles; the default liquid is blue (azzurro).
 
 ## How it works
