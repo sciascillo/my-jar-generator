@@ -328,6 +328,20 @@
   .cell.level-5 .slime{display:block}
   body[data-overflow="lid"] .cell.level-5 .slime{display:none}
   .cell.level-5 .foam,.cell.level-5 .drips,.cell.level-5 .puddle{display:none!important}
+  /* === popular presets modal === */
+  #presetDialog{max-width:860px}
+  #presetDialog .preset-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  #presetDialog .preset-head h3{margin:0}
+  .preset-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;
+    margin-top:16px;max-height:62vh;overflow:auto;padding-right:4px}
+  .preset-card{border:3px solid var(--line);border-radius:16px;padding:14px;background:#f4fff0;
+    display:flex;flex-direction:column;gap:7px;text-align:left}
+  .preset-card .p-emoji{font-size:30px;line-height:1}
+  .preset-card b{font-size:17px}
+  .preset-card small{color:var(--muted);line-height:1.45}
+  .preset-card .p-tags{font-size:12px;color:#2c6b34;line-height:1.5}
+  .preset-card .btn{margin-top:auto}
+  .preset-card.adult{border-color:#c2185b;background:#fff2f7}
   @media(max-width:1180px){main{grid-template-columns:1fr 1fr}.board-panel{grid-column:1/-1;order:-1}}
   @media(max-width:680px){main{grid-template-columns:1fr;padding:12px}.logo h1{font-size:24px}
     #boardTitle{font-size:24px}.jar-wrap{width:68px}.quick{display:none}}
@@ -548,6 +562,15 @@
   <a href="https://github.com/sciascillo" target="_blank" rel="noopener">GitHub @sciascillo</a> ·
   <a href="https://instagram.com/sciascillo" target="_blank" rel="noopener">Instagram @sciascillo</a>
 </footer>
+
+<dialog id="presetDialog" aria-label="Popular templates">
+  <div class="preset-head">
+    <h3 id="presetTitle">📦 Modelli popolari</h3>
+    <button class="btn" id="presetClose" aria-label="Close">✕</button>
+  </div>
+  <p id="presetHint">Scegli un modello: carica i vasetti vuoti pronti da riempire.</p>
+  <div class="preset-grid" id="presetGrid"></div>
+</dialog>
 
 <dialog id="howDialog">
   <h3>🫙 How It Works</h3>
@@ -972,7 +995,7 @@ function initSlime(){
   const sims=[];
   document.querySelectorAll("#grid .cell.level-5 .slime").forEach(cv=>{
     const idx=[...document.querySelectorAll("#grid .cell")].indexOf(cv.closest(".cell"));
-    sims.push({cv,ctx:cv.getContext("2d"),s:makeSlime(jarColor(Math.max(0,idx)))});
+    const ctx=cv.getContext("2d"); if(ctx) sims.push({cv,ctx,s:makeSlime(jarColor(Math.max(0,idx)))});
   });
   if(!sims.length || document.body.dataset.overflow==="lid") return;
   let last=performance.now();
@@ -1000,6 +1023,82 @@ function animateCell(i,overflow){
     }
   }
 }
+/* Popular jar presets researched from the viral jar-template formats
+   (TikTok/Instagram): favorite things, romantic, kink jars, belly kink,
+   feederism, horny artist, jars of fears, red/green flags, love languages,
+   self-care, turn ons/offs, personality. Loading gives EMPTY jars to fill. */
+const PRESETS=[
+ {id:"favorites",emoji:"✨",name:"Favorite Things",color:"#1ea7e8",cols:6,
+  desc:"Il classico: quanto ami le tue cose preferite.",
+  labels:["Cooking","Sci-Fi Movies","Coffee","Late Nights","Cats","Baking","Gaming","Thrift Shopping","Nature Walks","Podcasts","Anime","Warm Blankets","Cozy Books","Live Music","Star Gazing","Bubble Tea","Puppies 💗","Road Trips 🚗","Board Games 🎲","Spicy Food 🌶️","Karaoke 🎤","Broken Jar","Waking Up Early ❌","Crowded Places ❌"],broken:[21],crossed:[22,23]},
+ {id:"romantic",emoji:"💗",name:"Romantic Jars",color:"#ff5f8f",cols:6,
+  desc:"Coccole, baci e gesti romantici da valutare.",
+  labels:["Hug from Behind","Biting","Getting Bit","Hug Attack","Cuddle","Snuggle","Soft Kisses","French Kisses","Kiss Attack","Forehead Kisses","Cheek Kisses","Neck Kisses","Hand Kisses","Doorframe Lean","Massages","Hand Holding","Eye Gazing","Presents","Slow Dancing","Love Notes","Stargazing","Breakfast in Bed","Matching Outfits","Inside Jokes"]},
+ {id:"kink",emoji:"🔥",name:"Kink Jars",color:"#ff8c1a",cols:7,adult:true,
+  desc:"La lista kink virale (28 vasetti, 1 = poco · 5 = straborda). Solo adulti.",
+  labels:["Being a Dom","Being a Sub","Being a Switch","Choking","Spanking","DDLG / MDLB","Age Play","Doing Stuff in Public","Wax Play","Water Sports","Role Play","Consensual Non-Consent","Having Orgasms Controlled","Controlling Orgasms","Gags","Feet","Anal","Being Tied Up","Tying People Up","Humiliating / Degrading","Being Humiliated / Degraded","BDSM","Threesomes","Sadism","Masochism","Spit","Praise","Dirty Talk"]},
+ {id:"belly",emoji:"🍔",name:"Belly Kink Jars",color:"#ffb03a",cols:6,adult:true,
+  desc:"Pancia, cibo e coccole a tema belly. Solo adulti.",
+  labels:["Belly Rubs","Belly Pokes","Belly Jiggles","Stuffing","Being Fed","Feeding","Weight Gain","Tight Clothes","Button Popping","Belly Kisses","Belly Button Play","Food Play","Big Meals","Desserts","Soda Bloat","Food Baby","Belly Worship","Squishing","Measuring","Before / After","Encouragement","Teasing","Cuddling the Belly","Broken Jar"],broken:[23]},
+ {id:"feederism",emoji:"🍰",name:"Feederism Jars",color:"#ff6b9d",cols:6,adult:true,
+  desc:"Feeder/feedee, incoraggiamento e gain. Solo adulti.",
+  labels:["Being a Feeder","Being a Feedee","Cooking for Them","Hand Feeding","Meal Planning","Calorie Counting","Weight Gain","Belly Growth","Outgrowing Clothes","Scale Checks","Encouragement","Praise for Eating","Stuffing Sessions","Dessert Dates","Fast Food Runs","Midnight Snacks","Grocery Shopping","Feeding in Public","Soft Body Worship","Gain Goals","Teasing","Aftercare","Cuddles","Broken Jar"],broken:[23]},
+ {id:"hornyartist",emoji:"🎨",name:"Horny Artist Jars",color:"#b04df0",cols:6,adult:true,
+  desc:"Per artisti: cosa ti ispira (e ti eccita) disegnare. Solo adulti.",
+  labels:["Drawing OCs","Fanart","NSFW Art","Pin-Ups","Monster Girls","Maids","Cat Ears","Thighs","Boobs","Butts","Bellies","Muscles","Lingerie","Swimsuits","Cosplay","Reference Hunting","Sketching","Inking","Coloring","Commissions","Art Trades","Drawing at 3 AM","Broken Jar","Art Block ❌"],broken:[22],crossed:[23]},
+ {id:"fears",emoji:"😱",name:"Jars of Fears",color:"#63d93b",cols:7,
+  desc:"Quanto ti spaventa ogni cosa, da vuoto a strabordo.",
+  labels:["Heights","Spiders","Snakes","Darkness","Deep Water","Needles","Dentist","Public Speaking","Being Alone","Crowds","Thunderstorms","Ghosts","Clowns","Small Spaces","Flying","Dogs","Insects","Blood","Failure","Rejection","Losing Loved Ones","Illness","Old Age","The Unknown","Mirrors at Night","Dolls","Ocean Depths","Broken Jar"],broken:[27]},
+ {id:"flags",emoji:"🚩",name:"Red & Green Flags",color:"#e63946",cols:6,
+  desc:"Segnali d'allarme e segnali verdi nelle relazioni.",
+  labels:["Jealousy 🚩","Love Bombing 🚩","Ghosting 🚩","Controlling 🚩","Lying 🚩","No Boundaries 🚩","Respect 💚","Communication 💚","Kindness 💚","Trust 💚","Support 💚","Honesty 💚","Patience 💚","Listening 💚","Quality Time 💚","Affection 💚","Humor 💚","Loyalty 💚","Empathy 💚","Consistency 💚","Checking Your Phone 🚩","Silent Treatment 🚩","Broken Jar","Drama 🚩"],broken:[22]},
+ {id:"lovelang",emoji:"💌",name:"Love Languages",color:"#ff5f8f",cols:5,
+  desc:"Come ti senti amato: parole, tempo, regali, gesti, contatto.",
+  labels:["Words of Affirmation","Quality Time","Receiving Gifts","Acts of Service","Physical Touch","Compliments","Love Notes","Long Talks","Date Nights","Surprises","Help at Home","Hugs","Kisses","Holding Hands","Being Listened To","Remembering Details","Cooking for Me","Massages","Cuddling","Broken Jar"],broken:[19]},
+ {id:"selfcare",emoji:"🛁",name:"Self-Care Jars",color:"#2ec4b6",cols:6,
+  desc:"Quanto ti ricarica ogni piccola coccola per te.",
+  labels:["Hot Bath","Reading","Meditation","Yoga","Walking in Nature","Good Sleep","Skincare","Journaling","Music","Dancing Alone","Tea Time","Candles","Stretching","No Phone Hour","Sunlight","Comfort Food","Movie Night","Gaming","Drawing","Gardening","Naps","Fresh Air","Warm Blanket","Broken Jar"],broken:[23]},
+ {id:"turnons",emoji:"😏",name:"Turn Ons & Offs",color:"#6a3df0",cols:6,adult:true,
+  desc:"Cosa ti accende e cosa ti spegne. Solo adulti.",
+  labels:["Confidence 😏","Nice Voice 😏","Good Smell 😏","Eye Contact 😏","Teasing 😏","Neck Kisses 😏","Whispering 😏","Being Pinned 😏","Praise 😏","Jealousy 😏","Bad Hygiene ❌","Rudeness ❌","Being Ignored ❌","Too Needy ❌","Bad Kissing ❌","Arrogance ❌","Laziness ❌","No Humor ❌","Smoking ❌","Drama ❌","Broken Jar","Ghosting ❌","Lying ❌","Selfishness ❌"],broken:[20]},
+ {id:"personality",emoji:"🧠",name:"My Personality",color:"#1ea7e8",cols:6,
+  desc:"I tuoi tratti: quanto sei introverso, caotico, romantico…",
+  labels:["Introvert","Extrovert","Chaotic","Organized","Romantic","Sarcastic","Shy","Confident","Creative","Logical","Emotional","Stubborn","Patient","Curious","Lazy","Energetic","Overthinker","Daydreamer","Night Owl","Early Bird","Bookworm","Gamer","Foodie","Broken Jar"],broken:[23]},
+ {id:"foodie",emoji:"🍕",name:"Foodie Jars",color:"#ffb03a",cols:6,
+  desc:"Quanto ami ogni piatto, dalla pizza al sushi.",
+  labels:["Pizza","Pasta","Sushi","Burgers","Tacos","Ramen","Chocolate","Ice Cream","Cheese","Spicy Food","Seafood","BBQ","Desserts","Coffee","Bubble Tea","Fried Chicken","Salads","Soup","Bread","Fruit","Candy","Beer","Wine","Broken Jar"],broken:[23]},
+ {id:"blank",emoji:"🫙",name:"Blank Board",color:"#1ea7e8",cols:6,
+  desc:"24 vasetti vuoti da rinominare come vuoi.",
+  labels:Array.from({length:24},(_,i)=>"Jar "+(i+1))}
+];
+function loadPreset(preset){
+  $("#boardTitle").value=preset.emoji+" "+preset.name+" "+preset.emoji;
+  state.color=preset.color; $("#rainbow").value=preset.color;
+  $("#cols").value=preset.cols||6;
+  state.jars=preset.labels.map((label,i)=>({label,level:0,
+    crossed:(preset.crossed||[]).includes(i),broken:(preset.broken||[]).includes(i)}));
+  render();
+  setStatus(preset.name+" caricato: "+preset.labels.length+" vasetti vuoti pronti da riempire 🫙");
+}
+function openPresets(){
+  const grid=$("#presetGrid"); grid.innerHTML="";
+  PRESETS.forEach(preset=>{
+    const card=document.createElement("div");
+    card.className="preset-card"+(preset.adult?" adult":"");
+    card.innerHTML=`<span class="p-emoji">${preset.emoji}</span><b>${preset.name}</b>
+      <small>${preset.desc}</small>
+      <span class="p-tags">${preset.labels.length} vasetti · ${preset.labels.slice(0,5).join(" · ")}…</span>
+      <button class="btn primary">📥 Carica vasetti vuoti</button>`;
+    card.querySelector("button").addEventListener("click",()=>{
+      loadPreset(preset); markTab("tabTemplates");
+      $("#presetDialog").close();
+      if($("#boardTitle").scrollIntoView) $("#boardTitle").scrollIntoView({behavior:"smooth",block:"center"});
+    });
+    grid.appendChild(card);
+  });
+  $("#presetDialog").showModal();
+}
+$("#presetClose").addEventListener("click",()=>$("#presetDialog").close());
 function loadTemplate(name){
   const t=TEMPLATES[name];
   $("#boardTitle").value=t.title;
@@ -1057,7 +1156,7 @@ $("#addJar").addEventListener("click",()=>{ state.jars.push({label:"New Jar",lev
 function randomize(){ state.jars.forEach(j=>{ j.level=Math.floor(Math.random()*6); j.crossed=false; j.broken=false; }); render(); }
 $("#randomTop").addEventListener("click",randomize);
 $("#tabNew").addEventListener("click",()=>{ loadTemplate("blank"); markTab("tabNew"); });
-$("#tabTemplates").addEventListener("click",()=>{ loadTemplate("favorites"); markTab("tabTemplates"); });
+$("#tabTemplates").addEventListener("click",()=>{ openPresets(); markTab("tabTemplates"); });
 $("#tabRomantic").addEventListener("click",()=>{ loadTemplate("romantic"); markTab("tabRomantic"); });
 $("#tabHow").addEventListener("click",()=>$("#howDialog").showModal());
 function markTab(id){ document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("active",b.id===id)); }
