@@ -376,7 +376,7 @@
     </button>
     <div>
       <h1>My Jar Generator</h1>
-      <small>GitHub · Open Source · by @sciascillo</small>
+      <small data-i18n="openSource">GitHub · Open Source · by @sciascillo</small>
     </div>
   </div>
   <nav class="quick" aria-label="Quick mode">
@@ -411,56 +411,56 @@
   <section class="panel" aria-label="Design your board">
     <h2 data-i18n="design">1. Design Your Board</h2>
     <h3 data-i18n="gridStyle">Grid &amp; Style</h3>
-    <label class="small" for="cols">Grid Layout: <b id="colsLabel">6 × 4</b></label>
+    <label class="small" for="cols"><span data-i18n="gridLayout">Grid Layout:</span> <b id="colsLabel">6 × 4</b></label>
     <input type="range" id="cols" min="3" max="8" step="1" value="6">
 
     <h3 data-i18n="jarType">Jar Type</h3>
     <div class="chips" id="jarTypes">
-      <button class="chip active" data-jar="mason">🫙 Cute Mason</button>
-      <button class="chip" data-jar="wide">🍯 Wide Jar</button>
-      <button class="chip" data-jar="potion">🧪 Potion Bottle</button>
-      <button class="chip" data-jar="mini">🫙 Mini Jar</button>
+      <button class="chip active" data-jar="mason" data-i18n="jarMason">🫙 Cute Mason</button>
+      <button class="chip" data-jar="wide" data-i18n="jarWide">🍯 Wide Jar</button>
+      <button class="chip" data-jar="potion" data-i18n="jarPotion">🧪 Potion Bottle</button>
+      <button class="chip" data-jar="mini" data-i18n="jarMini">🫙 Mini Jar</button>
     </div>
 
     <h3 data-i18n="liquid">Liquid &amp; Filling</h3>
     <div class="dots" id="dots"></div>
     <input type="color" id="rainbow" value="#1ea7e8" aria-label="Pick custom color" title="Pick custom color">
-    <div class="row"><span>🌈 Multi-color Jars</span>
+    <div class="row"><span data-i18n="multiColor">🌈 Multi-color Jars</span>
       <label class="switch"><input type="checkbox" id="multiColor"><i></i></label></div>
-    <div class="row"><span class="small">Pick Custom Color ↑</span><span id="colorName" class="small">Azzurro</span></div>
+    <div class="row"><span class="small" data-i18n="pickColor">Pick Custom Color ↑</span><span id="colorName" class="small">Azzurro</span></div>
 
     <h3 data-i18n="overflowStyle">Overflow Style</h3>
     <div class="chips" id="overflowStyles">
-      <button class="chip" data-overflow="lid">🫙 Lid Pops Off</button>
-      <button class="chip" data-overflow="liquid">💦 Liquid Overflows</button>
-      <button class="chip active" data-overflow="both">✨ Both!</button>
+      <button class="chip" data-overflow="lid" data-i18n="ovLid">🫙 Lid Pops Off</button>
+      <button class="chip" data-overflow="liquid" data-i18n="ovLiquid">💦 Liquid Overflows</button>
+      <button class="chip active" data-overflow="both" data-i18n="ovBoth">✨ Both!</button>
     </div>
     <h3 data-i18n="jarTool">Jar Tool</h3>
     <div class="chips" id="jarTools">
-      <button class="chip active" data-tool="fill">🫙 Fill</button>
-      <button class="chip" data-tool="cross">❌ Cross Out</button>
-      <button class="chip" data-tool="broken">💔 Broken Jar</button>
+      <button class="chip active" data-tool="fill" data-i18n="toolFill">🫙 Fill</button>
+      <button class="chip" data-tool="cross" data-i18n="toolCross">❌ Cross Out</button>
+      <button class="chip" data-tool="broken" data-i18n="toolBroken">💔 Broken Jar</button>
     </div>
-    <p class="small">Pick <b>Broken Jar</b>, then tap a jar to crack it (tap again to fix it).</p>
+    <p class="small" data-i18n-html="brokenHint">Pick <b>Broken Jar</b>, then tap a jar to crack it (tap again to fix it).</p>
     <h3 data-i18n="overflowFx">Overflow Effect</h3>
-    <label class="check"><input type="checkbox" id="fxSparkles" checked> ✨ Sparkles &amp; Stars</label>
-    <label class="check"><input type="checkbox" id="fxHearts" checked> 💗 Hearts &amp; Love</label>
-    <label class="check"><input type="checkbox" id="fxSplash" checked> 💦 Big Splashes</label>
-    <label class="check"><input type="checkbox" id="fxFizzy"> 🫧 Fizzy Bubbles</label>
+    <label class="check"><input type="checkbox" id="fxSparkles" checked> <span data-i18n="fxSparkles">✨ Sparkles &amp; Stars</span></label>
+    <label class="check"><input type="checkbox" id="fxHearts" checked> <span data-i18n="fxHearts">💗 Hearts &amp; Love</span></label>
+    <label class="check"><input type="checkbox" id="fxSplash" checked> <span data-i18n="fxSplash">💦 Big Splashes</span></label>
+    <label class="check"><input type="checkbox" id="fxFizzy"> <span data-i18n="fxFizzy">🫧 Fizzy Bubbles</span></label>
 
     <h3 data-i18n="interactive">Interactive Mode</h3>
-    <div class="row"><span>Enable Sound Effects 🎵</span>
+    <div class="row"><span data-i18n="soundFx">Enable Sound Effects 🎵</span>
       <label class="switch"><input type="checkbox" id="optSound" checked><i></i></label></div>
-    <div class="vol"><span>🔊 Jar sounds</span><input type="range" id="sfxVol" min="0" max="100" value="80" aria-label="Jar sounds volume"></div>
-    <div class="row"><span>Music Loop 🎶</span>
+    <div class="vol"><span data-i18n="jarSounds">🔊 Jar sounds</span><input type="range" id="sfxVol" min="0" max="100" value="80" aria-label="Jar sounds volume"></div>
+    <div class="row"><span data-i18n="musicLoop">Music Loop 🎶</span>
       <label class="switch"><input type="checkbox" id="optMusic" checked><i></i></label></div>
-    <div class="vol"><span>🎚️ Music volume</span><input type="range" id="musicVol" min="0" max="100" value="35" aria-label="Music volume"></div>
-    <p class="small">Music starts on your first tap (browser rule) and loops softly — lower it anytime with the slider.</p>
-    <div class="row"><span>Show % Indicators 🏷️</span>
+    <div class="vol"><span data-i18n="musicVol">🎚️ Music volume</span><input type="range" id="musicVol" min="0" max="100" value="35" aria-label="Music volume"></div>
+    <p class="small" data-i18n="musicHint">Music starts on your first tap (browser rule) and loops softly — lower it anytime with the slider.</p>
+    <div class="row"><span data-i18n="showPct">Show % Indicators 🏷️</span>
       <label class="switch"><input type="checkbox" id="optPct"><i></i></label></div>
-    <div class="row"><span>Allow 'Not' Crossmarks ❌</span>
+    <div class="row"><span data-i18n="allowCross">Allow 'Not' Crossmarks ❌</span>
       <label class="switch"><input type="checkbox" id="optCross"><i></i></label></div>
-    <p class="small" id="crossHint" style="display:none">Right-click (or long-press) a jar to cross it out.</p>
+    <p class="small" id="crossHint" style="display:none" data-i18n="crossHint">Right-click (or long-press) a jar to cross it out.</p>
 
     <div class="two" style="margin-top:16px">
       <button class="btn" id="resetAll" data-i18n="resetAll">↺ Reset All Jars</button>
@@ -484,25 +484,25 @@
     <h3 data-i18n="aspect">Choose Aspect Ratio</h3>
     <div class="ratios" id="ratios">
       <button class="ratio active" data-format="tiktok"><span class="ico">🎵</span>TikTok / Reels<small>9:16 · 1080×1920</small></button>
-      <button class="ratio" data-format="instagram"><span class="ico">📸</span>Instagram Post<small>1:1 · 1080×1080</small></button>
-      <button class="ratio" data-format="story"><span class="ico">▶️</span>Story / Shorts<small>9:16 · 1080×1920</small></button>
+      <button class="ratio" data-format="instagram"><span class="ico">📸</span><span data-i18n="instaPost">Instagram Post</span><small>1:1 · 1080×1080</small></button>
+      <button class="ratio" data-format="story"><span class="ico">▶️</span><span data-i18n="storyShorts">Story / Shorts</span><small>9:16 · 1080×1920</small></button>
       <button class="ratio" data-format="desktop"><span class="ico">💻</span>Desktop / Twitter<small>16:9 · 1920×1080</small></button>
     </div>
 
     <h3 data-i18n="exportType">Export Type</h3>
     <div class="export-type" data-type="image" role="button" tabindex="0">
-      <b>🖼️ Static Image (.PNG)</b><small>High-res graphic of your finished board</small>
+      <b data-i18n="staticImg">🖼️ Static Image (.PNG)</b><small data-i18n="staticImgSub">High-res graphic of your finished board</small>
     </div>
     <div class="export-type active" data-type="video" role="button" tabindex="0">
-      <span class="badge">Popular for TikTok</span>
-      <b>🎬 Animated Video</b><small>Watch your jars fill up sequentially with fun splash effects!</small>
+      <span class="badge" data-i18n="popularTikTok">Popular for TikTok</span>
+      <b data-i18n="animVideo">🎬 Animated Video</b><small data-i18n="animVideoSub">Watch your jars fill up sequentially with fun splash effects!</small>
     </div>
     <div class="row" style="border:2px solid #d8ecc8;border-radius:14px;padding:12px 14px;background:#fff">
-      <span><b>Add Blank Template</b><br><small style="color:var(--muted)">extra empty page for friends to play!</small></span>
+      <span data-i18n-html="blankTpl"><b>Add Blank Template</b><br><small style="color:var(--muted)">extra empty page for friends to play!</small></span>
       <label class="switch"><input type="checkbox" id="blankPage"><i></i></label>
     </div>
 
-    <label class="check" style="margin-top:10px"><input type="checkbox" id="includeMusic" checked> 🎶 Include the music loop in the video export</label>
+    <label class="check" style="margin-top:10px"><input type="checkbox" id="includeMusic" checked> <span data-i18n="includeMusic">🎶 Include the music loop in the video export</span></label>
     <button class="btn primary big-export" id="exportBtn">🚀 Export Video &amp; Images ⬇</button>
     <div id="status" role="status"></div>
     <div class="two">
@@ -513,7 +513,7 @@
 </main>
 
 <footer>
-  My Jar Generator — a project by
+  <span data-i18n="footerBy">My Jar Generator — a project by</span>
   <a href="https://github.com/sciascillo" target="_blank" rel="noopener">GitHub @sciascillo</a> ·
   <a href="https://instagram.com/sciascillo" target="_blank" rel="noopener">Instagram @sciascillo</a>
 </footer>
@@ -528,12 +528,12 @@
 </dialog>
 
 <dialog id="howDialog">
-  <h3>🫙 How It Works</h3>
-  <p><b>1.</b> Click a jar to fill it: level 1 is a little, level 5 is <b>OVERFLOW!</b> Click once more to reset it to empty.</p>
-  <p><b>2.</b> Tap any label (and the title) to rename it. Pick a liquid color, a jar type and a grid.</p>
-  <p><b>3.</b> Turn on <b>'Not' Crossmarks</b> and right-click a jar to cross it out with a big red X.</p>
-  <p><b>4.</b> Choose TikTok/Reels, Instagram square, Story or Desktop, then export a PNG image or an animated video.</p>
-  <p style="text-align:right;margin-top:16px"><button class="btn primary" onclick="document.getElementById('howDialog').close()">Got it!</button></p>
+  <h3 data-i18n="howTitle">🫙 How It Works</h3>
+  <p data-i18n-html="how1"><b>1.</b> Click a jar to fill it: level 1 is a little, level 5 is <b>OVERFLOW!</b> Click once more to reset it to empty.</p>
+  <p data-i18n-html="how2"><b>2.</b> Tap any label (and the title) to rename it. Pick a liquid color, a jar type and a grid.</p>
+  <p data-i18n-html="how3"><b>3.</b> Turn on <b>'Not' Crossmarks</b> and right-click a jar to cross it out with a big red X.</p>
+  <p data-i18n-html="how4"><b>4.</b> Choose TikTok/Reels, Instagram square, Story or Desktop, then export a PNG image or an animated video.</p>
+  <p style="text-align:right;margin-top:16px"><button class="btn primary" onclick="document.getElementById('howDialog').close()" data-i18n="gotIt">Got it!</button></p>
 </dialog>
 
 <script>
@@ -571,6 +571,19 @@ const I18N={
  ja:{quick:"クイックモード:",createNew:"✨ 新しく作る",templates:"📦 人気テンプレート",romantic:"💗 ロマンチック瓶",how:"📖 使い方",clear:"🧹 クリア",random:"🔀 ランダム",exportShare:"🚀 書き出し＆共有",design:"1. ボードをデザイン",gridStyle:"グリッドとスタイル",jarType:"瓶の種類",liquid:"液体と充填",overflowStyle:"あふれ方",jarTool:"瓶ツール",overflowFx:"あふれエフェクト",interactive:"インタラクティブ",boardKicker:"インタラクティブ瓶ボード",exportTitle:"2. 画像と動画を書き出し",aspect:"アスペクト比を選択",exportType:"書き出し形式",resetAll:"↺ 瓶をリセット",addJar:"＋ 瓶を追加",copyLink:"🔗 テンプレートリンクをコピー",share:"📲 共有",addJarTile:"追加"}
 };
 let lang="en";
+/* Full UI translations: every panel, chip, hint, dialog and status message. */
+Object.assign(I18N.en,{openSource:"GitHub · Open Source · by @sciascillo",gridLayout:"Grid Layout:",jarMason:"🫙 Cute Mason",jarWide:"🍯 Wide Jar",jarPotion:"🧪 Potion Bottle",jarMini:"🫙 Mini Jar",multiColor:"🌈 Multi-color Jars",pickColor:"Pick Custom Color ↑",customColor:"Custom",ovLid:"🫙 Lid Pops Off",ovLiquid:"💦 Liquid Overflows",ovBoth:"✨ Both!",toolFill:"🫙 Fill",toolCross:"❌ Cross Out",toolBroken:"💔 Broken Jar",brokenHint:"Pick <b>Broken Jar</b>, then tap a jar to crack it (tap again to fix it).",fxSparkles:"✨ Sparkles & Stars",fxHearts:"💗 Hearts & Love",fxSplash:"💦 Big Splashes",fxFizzy:"🫧 Fizzy Bubbles",soundFx:"Enable Sound Effects 🎵",jarSounds:"🔊 Jar sounds",musicLoop:"Music Loop 🎶",musicVol:"🎚️ Music volume",musicHint:"Music starts on your first tap (browser rule) and loops softly — lower it anytime with the slider.",showPct:"Show % Indicators 🏷️",allowCross:"Allow 'Not' Crossmarks ❌",crossHint:"Right-click (or long-press) a jar to cross it out.",boardSubDefault:"Click a jar to fill it up! It overflows at max! Click again to reset · Tap label to rename",instaPost:"Instagram Post",storyShorts:"Story / Shorts",staticImg:"🖼️ Static Image (.PNG)",staticImgSub:"High-res graphic of your finished board",popularTikTok:"Popular for TikTok",animVideo:"🎬 Animated Video",animVideoSub:"Watch your jars fill up sequentially with fun splash effects!",blankTpl:"<b>Add Blank Template</b><br><small style=\"color:var(--muted)\">extra empty page for friends to play!</small>",includeMusic:"🎶 Include the music loop in the video export",exportVideoBtn:"🚀 Export Animated Video ⬇",exportPngBtn:"🚀 Export PNG Image ⬇",footerBy:"My Jar Generator — a project by",howTitle:"🫙 How It Works",how1:"<b>1.</b> Click a jar to fill it: level 1 is a little, level 5 is <b>OVERFLOW!</b> Click once more to reset it to empty.",how2:"<b>2.</b> Tap any label (and the title) to rename it. Pick a liquid color, a jar type and a grid.",how3:"<b>3.</b> Turn on <b>'Not' Crossmarks</b> and right-click a jar to cross it out with a big red X.",how4:"<b>4.</b> Choose TikTok/Reels, Instagram square, Story or Desktop, then export a PNG image or an animated video. Or load a ready-made preset from <b>Popular Templates</b>!",gotIt:"Got it!",newJar:"New Jar",stCrossFirst:"Turn on 'Not' Crossmarks first ❌",stBroken:"Tap a jar to crack it 💔 — tap again to fix it.",stCross:"Tap a jar to cross it out ❌",stPng:"PNG exported! 🫙⬇",stVideoUnsupported:"Video not supported in this browser — exporting PNG instead 🖼️",stRecording:"Recording your jars filling up… 🎬",stPickFormat:"Pick a format, then hit Export! 🚀",stLinkCopied:"Template link copied! 🔗",stCopyFailed:"Copy failed — link is in the address bar after Export.",stShareCopied:"Share link copied! 📲",shareText:"Fill my jars! 🫙",stSoundAll:"🎶 Music + jar sounds ON",stSoundMusicOff:"🎵✕ Music OFF — jar sounds still on",stSoundOff:"🔇 All sound OFF — click again to turn everything back on",stLogo:"💗 The logo jar overflowed… ahegao! 💗",exportBlankSub:"Fill your own jars! 1 = a little · 5 = overflowing",stVideoDone:"Video exported! 🎬⬇"});
+Object.assign(I18N.it,{openSource:"GitHub · Open Source · di @sciascillo",gridLayout:"Layout griglia:",jarMason:"🫙 Mason Carino",jarWide:"🍯 Barattolo Largo",jarPotion:"🧪 Bottiglia Pozione",jarMini:"🫙 Mini Barattolo",multiColor:"🌈 Barattoli Multicolore",pickColor:"Scegli Colore Personalizzato ↑",customColor:"Personalizzato",ovLid:"🫙 Tappo che Salta",ovLiquid:"💦 Liquido che Straborda",ovBoth:"✨ Entrambi!",toolFill:"🫙 Riempi",toolCross:"❌ Croce",toolBroken:"💔 Barattolo Rotto",brokenHint:"Scegli <b>Barattolo Rotto</b>, poi tocca un barattolo per incrinario (tocca di nuovo per ripararlo).",fxSparkles:"✨ Scintille e Stelle",fxHearts:"💗 Cuori e Amore",fxSplash:"💦 Grandi Schizzi",fxFizzy:"🫧 Bolle Frizzanti",soundFx:"Attiva Effetti Sonori 🎵",jarSounds:"🔊 Suoni barattoli",musicLoop:"Musica in Loop 🎶",musicVol:"🎚️ Volume musica",musicHint:"La musica parte al primo tocco (regola del browser) e gira piano — abbassala quando vuoi con lo slider.",showPct:"Mostra Indicatori % 🏷️",allowCross:"Permetti Croci 'Not' ❌",crossHint:"Click destro (o pressione lunga) su un barattolo per crociarlo.",boardSubDefault:"Clicca un barattolo per riempirlo! Al massimo straborda! Clicca ancora per resettare · Tocca l'etichetta per rinominare",instaPost:"Post Instagram",storyShorts:"Story / Shorts",staticImg:"🖼️ Immagine Statica (.PNG)",staticImgSub:"Grafica ad alta risoluzione della tua board",popularTikTok:"Popolare su TikTok",animVideo:"🎬 Video Animato",animVideoSub:"Guarda i barattoli riempirsi uno dopo l'altro con schizzi divertenti!",blankTpl:"<b>Aggiungi Modello Vuoto</b><br><small style=\"color:var(--muted)\">pagina vuota extra per far giocare gli amici!</small>",includeMusic:"🎶 Includi la musica nel video esportato",exportVideoBtn:"🚀 Esporta Video Animato ⬇",exportPngBtn:"🚀 Esporta Immagine PNG ⬇",footerBy:"My Jar Generator — un progetto di",howTitle:"🫙 Come Funziona",how1:"<b>1.</b> Clicca un barattolo per riempirlo: livello 1 è poco, livello 5 è <b>STRABORDO!</b> Clicca ancora per svuotarlo.",how2:"<b>2.</b> Tocca un'etichetta (e il titolo) per rinominarla. Scegli colore del liquido, tipo di barattolo e griglia.",how3:"<b>3.</b> Attiva le <b>Croci 'Not'</b> e fai click destro su un barattolo per crociarlo con una grande X rossa.",how4:"<b>4.</b> Scegli TikTok/Reels, quadrato Instagram, Story o Desktop, poi esporta immagine PNG o video animato. Oppure carica un preset dai <b>Modelli Popolari</b>!",gotIt:"Capito!",newJar:"Nuovo Barattolo",stCrossFirst:"Attiva prima le Croci 'Not' ❌",stBroken:"Tocca un barattolo per incrinario 💔 — tocca di nuovo per ripararlo.",stCross:"Tocca un barattolo per crociarlo ❌",stPng:"PNG esportato! 🫙⬇",stVideoUnsupported:"Video non supportato in questo browser — esporto PNG 🖼️",stRecording:"Registro i barattoli che si riempiono… 🎬",stPickFormat:"Scegli un formato, poi premi Esporta! 🚀",stLinkCopied:"Link modello copiato! 🔗",stCopyFailed:"Copia fallita — il link è nella barra indirizzi dopo l'export.",stShareCopied:"Link di condivisione copiato! 📲",shareText:"Riempi i miei barattoli! 🫙",stSoundAll:"🎶 Musica + suoni barattoli ATTIVI",stSoundMusicOff:"🎵✕ Musica SPENTA — suoni barattoli attivi",stSoundOff:"🔇 Tutto SPENTO — clicca ancora per riattivare tutto",stLogo:"💗 Il barattolo del logo è strabordato… ahegao! 💗",exportBlankSub:"Riempi i tuoi barattoli! 1 = poco · 5 = straborda",stVideoDone:"Video esportato! 🎬⬇"});
+Object.assign(I18N.es,{openSource:"GitHub · Open Source · de @sciascillo",gridLayout:"Diseño de cuadrícula:",jarMason:"🫙 Mason Lindo",jarWide:"🍯 Frasco Ancho",jarPotion:"🧪 Botella de Poción",jarMini:"🫙 Mini Frasco",multiColor:"🌈 Frascos Multicolor",pickColor:"Elegir Color Personalizado ↑",customColor:"Personalizado",ovLid:"🫙 Tapa que Salta",ovLiquid:"💦 Líquido que Desborda",ovBoth:"✨ ¡Ambos!",toolFill:"🫙 Llenar",toolCross:"❌ Tachar",toolBroken:"💔 Frasco Roto",brokenHint:"Elige <b>Frasco Roto</b> y toca un frasco para agrietarlo (toca otra vez para arreglarlo).",fxSparkles:"✨ Destellos y Estrellas",fxHearts:"💗 Corazones y Amor",fxSplash:"💦 Grandes Salpicaduras",fxFizzy:"🫧 Burbujas Efervescentes",soundFx:"Activar Efectos de Sonido 🎵",jarSounds:"🔊 Sonidos de frascos",musicLoop:"Música en Bucle 🎶",musicVol:"🎚️ Volumen de música",musicHint:"La música empieza con tu primer toque (regla del navegador) y suena suave — bájala con el deslizador.",showPct:"Mostrar Indicadores % 🏷️",allowCross:"Permitir Cruces 'Not' ❌",crossHint:"Clic derecho (o pulsación larga) en un frasco para tacharlo.",boardSubDefault:"¡Haz clic en un frasco para llenarlo! ¡Al máximo desborda! Clic otra vez para reiniciar · Toca la etiqueta para renombrar",instaPost:"Post de Instagram",storyShorts:"Story / Shorts",staticImg:"🖼️ Imagen Estática (.PNG)",staticImgSub:"Gráfico en alta resolución de tu tablero",popularTikTok:"Popular en TikTok",animVideo:"🎬 Video Animado",animVideoSub:"¡Mira tus frascos llenarse uno a uno con salpicaduras divertidas!",blankTpl:"<b>Añadir Plantilla Vacía</b><br><small style=\"color:var(--muted)\">¡página vacía extra para que jueguen tus amigos!</small>",includeMusic:"🎶 Incluir la música en el video exportado",exportVideoBtn:"🚀 Exportar Video Animado ⬇",exportPngBtn:"🚀 Exportar Imagen PNG ⬇",footerBy:"My Jar Generator — un proyecto de",howTitle:"🫙 Cómo Funciona",how1:"<b>1.</b> Haz clic en un frasco para llenarlo: nivel 1 es poco, nivel 5 es <b>¡DESBORDA!</b> Clic otra vez para vaciarlo.",how2:"<b>2.</b> Toca una etiqueta (y el título) para renombrarla. Elige color del líquido, tipo de frasco y cuadrícula.",how3:"<b>3.</b> Activa las <b>Cruces 'Not'</b> y haz clic derecho en un frasco para tacharlo con una X roja.",how4:"<b>4.</b> Elige TikTok/Reels, cuadrado de Instagram, Story o Desktop y exporta PNG o video animado. ¡O carga un preset de <b>Plantillas Populares</b>!",gotIt:"¡Entendido!",newJar:"Nuevo Frasco",stCrossFirst:"Activa primero las Cruces 'Not' ❌",stBroken:"Toca un frasco para agrietarlo 💔 — toca otra vez para arreglarlo.",stCross:"Toca un frasco para tacharlo ❌",stPng:"¡PNG exportado! 🫙⬇",stVideoUnsupported:"Video no soportado en este navegador — exportando PNG 🖼️",stRecording:"Grabando tus frascos llenándose… 🎬",stPickFormat:"Elige un formato y pulsa Exportar 🚀",stLinkCopied:"¡Enlace de plantilla copiado! 🔗",stCopyFailed:"Copia fallida — el enlace está en la barra de direcciones tras exportar.",stShareCopied:"¡Enlace para compartir copiado! 📲",shareText:"¡Llena mis frascos! 🫙",stSoundAll:"🎶 Música + sonidos de frascos ACTIVADOS",stSoundMusicOff:"🎵✕ Música APAGADA — sonidos de frascos activos",stSoundOff:"🔇 Todo APAGADO — clic otra vez para reactivar todo",stLogo:"💗 El frasco del logo desbordó… ¡ahegao! 💗",exportBlankSub:"¡Llena tus frascos! 1 = poco · 5 = desborda",stVideoDone:"¡Video exportado! 🎬⬇"});
+Object.assign(I18N.de,{openSource:"GitHub · Open Source · von @sciascillo",gridLayout:"Raster-Layout:",jarMason:"🫙 Süßes Mason-Glas",jarWide:"🍯 Breites Glas",jarPotion:"🧪 Trankflasche",jarMini:"🫙 Mini-Glas",multiColor:"🌈 Mehrfarbige Gläser",pickColor:"Eigene Farbe Wählen ↑",customColor:"Benutzerdefiniert",ovLid:"🫙 Deckel Springt Ab",ovLiquid:"💦 Flüssigkeit Läuft Über",ovBoth:"✨ Beides!",toolFill:"🫙 Füllen",toolCross:"❌ Durchstreichen",toolBroken:"💔 Kaputtes Glas",brokenHint:"Wähle <b>Kaputtes Glas</b> und tippe ein Glas an, um es zu knacken (nochmal tippen zum Reparieren).",fxSparkles:"✨ Glitzer & Sterne",fxHearts:"💗 Herzen & Liebe",fxSplash:"💦 Große Spritzer",fxFizzy:"🫧 Sprudelblasen",soundFx:"Soundeffekte Aktivieren 🎵",jarSounds:"🔊 Glasgeräusche",musicLoop:"Musikschleife 🎶",musicVol:"🎚️ Musiklautstärke",musicHint:"Musik startet beim ersten Tippen (Browser-Regel) und läuft leise — jederzeit mit dem Regler senken.",showPct:"%-Anzeigen Zeigen 🏷️",allowCross:"'Not'-Kreuze Erlauben ❌",crossHint:"Rechtsklick (oder lang drücken) auf ein Glas zum Durchstreichen.",boardSubDefault:"Klicke ein Glas zum Befüllen! Bei Maximum läuft es über! Nochmal klicken zum Zurücksetzen · Etikett antippen zum Umbenennen",instaPost:"Instagram-Post",storyShorts:"Story / Shorts",staticImg:"🖼️ Statisches Bild (.PNG)",staticImgSub:"Hochauflösende Grafik deines Boards",popularTikTok:"Beliebt auf TikTok",animVideo:"🎬 Animiertes Video",animVideoSub:"Sieh zu, wie sich deine Gläser nacheinander mit Spritzern füllen!",blankTpl:"<b>Leere Vorlage Hinzufügen</b><br><small style=\"color:var(--muted)\">extra leere Seite für Freunde!</small>",includeMusic:"🎶 Musikschleife ins Video aufnehmen",exportVideoBtn:"🚀 Animiertes Video Exportieren ⬇",exportPngBtn:"🚀 PNG-Bild Exportieren ⬇",footerBy:"My Jar Generator — ein Projekt von",howTitle:"🫙 So Funktioniert's",how1:"<b>1.</b> Klicke ein Glas zum Befüllen: Stufe 1 ist wenig, Stufe 5 ist <b>ÜBERLAUF!</b> Nochmal klicken zum Leeren.",how2:"<b>2.</b> Tippe ein Etikett (und den Titel) zum Umbenennen. Wähle Flüssigkeitsfarbe, Glasart und Raster.",how3:"<b>3.</b> Aktiviere <b>'Not'-Kreuze</b> und rechtsklicke ein Glas, um es mit großem rotem X zu durchstreichen.",how4:"<b>4.</b> Wähle TikTok/Reels, Instagram-Quadrat, Story oder Desktop und exportiere PNG oder animiertes Video. Oder lade ein Preset aus <b>Beliebte Vorlagen</b>!",gotIt:"Verstanden!",newJar:"Neues Glas",stCrossFirst:"Aktiviere zuerst 'Not'-Kreuze ❌",stBroken:"Tippe ein Glas an, um es zu knacken 💔 — nochmal tippen zum Reparieren.",stCross:"Tippe ein Glas an zum Durchstreichen ❌",stPng:"PNG exportiert! 🫙⬇",stVideoUnsupported:"Video in diesem Browser nicht unterstützt — exportiere PNG 🖼️",stRecording:"Nehme deine Gläser beim Füllen auf… 🎬",stPickFormat:"Format wählen, dann Exportieren drücken 🚀",stLinkCopied:"Vorlagen-Link kopiert! 🔗",stCopyFailed:"Kopieren fehlgeschlagen — Link ist nach Export in der Adresszeile.",stShareCopied:"Teilen-Link kopiert! 📲",shareText:"Fülle meine Gläser! 🫙",stSoundAll:"🎶 Musik + Glasgeräusche AN",stSoundMusicOff:"🎵✕ Musik AUS — Glasgeräusche noch an",stSoundOff:"🔇 Alles AUS — nochmal klicken zum Einschalten",stLogo:"💗 Das Logo-Glas ist übergelaufen… ahegao! 💗",exportBlankSub:"Fülle deine Gläser! 1 = wenig · 5 = überlaufend",stVideoDone:"Video exportiert! 🎬⬇"});
+Object.assign(I18N.ja,{openSource:"GitHub · オープンソース · @sciascillo",gridLayout:"グリッドレイアウト：",jarMason:"🫙 かわいいメイソン瓶",jarWide:"🍯 広口瓶",jarPotion:"🧪 ポーションボトル",jarMini:"🫙 ミニ瓶",multiColor:"🌈 マルチカラー瓶",pickColor:"カスタム色を選ぶ ↑",customColor:"カスタム",ovLid:"🫙 蓋が飛ぶ",ovLiquid:"💦 液体があふれる",ovBoth:"✨ 両方！",toolFill:"🫙 注ぐ",toolCross:"❌ バツ印",toolBroken:"💔 割れた瓶",brokenHint:"<b>割れた瓶</b>を選んで瓶をタップすると割れます（もう一度タップで直ります）。",fxSparkles:"✨ キラキラと星",fxHearts:"💗 ハートと愛",fxSplash:"💦 大きな水しぶき",fxFizzy:"🫧 シュワシュワ泡",soundFx:"効果音を有効化 🎵",jarSounds:"🔊 瓶の音",musicLoop:"音楽ループ 🎶",musicVol:"🎚️ 音楽の音量",musicHint:"音楽は最初のタップで始まります（ブラウザの規則）。スライダーでいつでも下げられます。",showPct:"％表示 🏷️",allowCross:"「Not」バツ印を許可 ❌",crossHint:"瓶を右クリック（または長押し）でバツ印。",boardSubDefault:"瓶をクリックして注ごう！最大であふれる！もう一度クリックでリセット · ラベルをタップで名前変更",instaPost:"Instagram投稿",storyShorts:"ストーリー / ショート",staticImg:"🖼️ 静止画 (.PNG)",staticImgSub:"完成ボードの高解像度画像",popularTikTok:"TikTokで人気",animVideo:"🎬 アニメーション動画",animVideoSub:"瓶が順番に満ちていく様子を水しぶきと一緒に！",blankTpl:"<b>空テンプレートを追加</b><br><small style=\"color:var(--muted)\">友達が遊べる空ページ付き！</small>",includeMusic:"🎶 動画に音楽ループを含める",exportVideoBtn:"🚀 アニメーション動画を書き出す ⬇",exportPngBtn:"🚀 PNG画像を書き出す ⬇",footerBy:"My Jar Generator — 制作",howTitle:"🫙 使い方",how1:"<b>1.</b> 瓶をクリックして注ぎます：レベル1は少し、レベル5は<b>あふれる！</b>もう一度クリックで空に。",how2:"<b>2.</b> ラベル（とタイトル）をタップして名前変更。液体の色、瓶の種類、グリッドを選ぼう。",how3:"<b>3.</b> <b>「Not」バツ印</b>をオンにして瓶を右クリックすると大きな赤いX。",how4:"<b>4.</b> TikTok/Reels、Instagram正方形、ストーリー、デスクトップを選んでPNGか動画を書き出し。<b>人気テンプレート</b>からプリセットも読み込める！",gotIt:"わかった！",newJar:"新しい瓶",stCrossFirst:"まず「Not」バツ印をオンに ❌",stBroken:"瓶をタップして割ろう 💔 — もう一度タップで直る。",stCross:"瓶をタップしてバツ印 ❌",stPng:"PNGを書き出しました！ 🫙⬇",stVideoUnsupported:"このブラウザは動画非対応 — PNGを書き出します 🖼️",stRecording:"瓶が満ちる様子を録画中… 🎬",stPickFormat:"フォーマットを選んで書き出し！ 🚀",stLinkCopied:"テンプレートリンクをコピー！ 🔗",stCopyFailed:"コピー失敗 — リンクは書き出し後にアドレスバーにあります。",stShareCopied:"共有リンクをコピー！ 📲",shareText:"私の瓶を満たして！ 🫙",stSoundAll:"🎶 音楽＋瓶の音 ON",stSoundMusicOff:"🎵✕ 音楽OFF — 瓶の音はON",stSoundOff:"🔇 すべてOFF — もう一度クリックで全部ON",stLogo:"💗 ロゴの瓶があふれた…アヘ顔！ 💗",exportBlankSub:"自分の瓶を満たそう！ 1＝少し · 5＝あふれる",stVideoDone:"動画を書き出しました！ 🎬⬇"});
+const COLOR_I18N={
+ en:["Sky Blue","Slime Green","Black","Violet","Purple","Cyan","Pink","Red","Orange","Yellow","Mint"],
+ it:["Azzurro","Verde Slime","Nero","Viola","Porpora","Ciano","Rosa","Rosso","Arancione","Giallo","Menta"],
+ es:["Azul Cielo","Verde Slime","Negro","Violeta","Púrpura","Cian","Rosa","Rojo","Naranja","Amarillo","Menta"],
+ de:["Himmelblau","Slime-Grün","Schwarz","Violett","Lila","Cyan","Rosa","Rot","Orange","Gelb","Minze"],
+ ja:["空色","スライムグリーン","黒","バイオレット","紫","シアン","ピンク","赤","オレンジ","黄色","ミント"]};
+
 function t(key){ return (I18N[lang]&&I18N[lang][key])||I18N.en[key]||key; }
 
 /* ---------- bubbles background ---------- */
@@ -771,7 +784,7 @@ function render(){
     wrap.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){e.preventDefault();cycle();} });
     wrap.addEventListener("contextmenu",e=>{
       e.preventDefault();
-      if(!$("#optCross").checked){ setStatus("Turn on 'Not' Crossmarks first ❌"); return; }
+      if(!$("#optCross").checked){ setStatus(t("stCrossFirst")); return; }
       jar.crossed=!jar.crossed; if(jar.crossed){ jar.level=0; crossSound(); } render();
     });
     let pressTimer=null;
@@ -793,7 +806,7 @@ function render(){
   const tile=document.createElement("button");
   tile.className="add-tile"; tile.innerHTML="<span>+</span>"+t("addJarTile");
   tile.addEventListener("click",()=>{
-    state.jars.push({label:"New Jar",level:0,crossed:false,broken:false}); pop(1); render();
+    state.jars.push({label:t("newJar"),level:0,crossed:false,broken:false}); pop(1); render();
   });
   grid.appendChild(tile);
 }
@@ -993,14 +1006,14 @@ PALETTE.forEach(([hex,name],i)=>{
   const d=document.createElement("button");
   d.className="dot"+(i===0?" active":""); d.style.background=hex; d.title=name; d.setAttribute("aria-label",name);
   d.addEventListener("click",()=>{
-    state.color=hex; $("#rainbow").value=hex; $("#colorName").textContent=name;
+    state.color=hex; $("#rainbow").value=hex; $("#colorName").textContent=COLOR_I18N[lang][i];
     dotsBox.querySelectorAll(".dot").forEach(x=>x.classList.remove("active")); d.classList.add("active");
     render();
   });
   dotsBox.appendChild(d);
 });
 $("#rainbow").addEventListener("input",e=>{
-  state.color=e.target.value; $("#colorName").textContent="Custom "+e.target.value;
+  state.color=e.target.value; $("#colorName").textContent=t("customColor")+" "+e.target.value;
   dotsBox.querySelectorAll(".dot").forEach(x=>x.classList.remove("active")); render();
 });
 $("#multiColor").addEventListener("change",e=>{ state.multi=e.target.checked; render(); });
@@ -1018,8 +1031,8 @@ $("#jarTools").addEventListener("click",e=>{
   const b=e.target.closest("[data-tool]"); if(!b) return;
   state.tool=b.dataset.tool;
   $("#jarTools").querySelectorAll(".chip").forEach(x=>x.classList.toggle("active",x===b));
-  if(state.tool==="broken") setStatus("Tap a jar to crack it 💔 — tap again to fix it.");
-  if(state.tool==="cross") setStatus("Tap a jar to cross it out ❌");
+  if(state.tool==="broken") setStatus(t("stBroken"));
+  if(state.tool==="cross") setStatus(t("stCross"));
 });
 $("#overflowStyles").addEventListener("click",e=>{
   const b=e.target.closest("[data-overflow]"); if(!b) return;
@@ -1054,7 +1067,7 @@ document.querySelectorAll(".export-type").forEach(el=>{
 });
 function updateExportLabel(){
   $("#exportBtn").textContent = state.exportType==="video"
-    ? "🚀 Export Animated Video ⬇" : "🚀 Export PNG Image ⬇";
+    ? t("exportVideoBtn") : t("exportPngBtn");
 }
 
 /* ---------- export drawing ---------- */
@@ -1088,7 +1101,7 @@ function drawBoard(ctx,W,H,progress,blank){
   ctx.fillText(title,W/2,pad*1.55,W-pad*2);
   ctx.font=`600 ${Math.round(W*.024)}px 'Segoe UI',system-ui,sans-serif`;
   ctx.fillStyle="#4c6b52";
-  ctx.fillText(blank?"Fill your own jars! 1 = a little · 5 = overflowing":($("#boardSub").value||""),W/2,pad*1.55+W*.045,W-pad*2);
+  ctx.fillText(blank?t("exportBlankSub"):($("#boardSub").value||""),W/2,pad*1.55+W*.045,W-pad*2);
 
   const jars=state.jars, n=jars.length;
   let cols = W<H ? 4 : (W===H ? 6 : 8);
@@ -1201,7 +1214,7 @@ function exportPNG(){
   const [W,H]=FORMATS[state.format];
   const cv=document.createElement("canvas"); cv.width=W; cv.height=H;
   drawBoard(cv.getContext("2d"),W,H,1,false);
-  cv.toBlob(b=>{ download(b,`my-jar-generator-${state.format}.png`); setStatus("PNG exported! 🫙⬇"); },"image/png");
+  cv.toBlob(b=>{ download(b,`my-jar-generator-${state.format}.png`); setStatus(t("stPng")); },"image/png");
   if($("#blankPage").checked){
     setTimeout(()=>{
       drawBoard(cv.getContext("2d"),W,H,1,true);
@@ -1214,7 +1227,7 @@ function exportVideo(){
   const cv=document.createElement("canvas"); cv.width=W; cv.height=H;
   const ctx=cv.getContext("2d");
   if(!window.MediaRecorder || !cv.captureStream){
-    setStatus("Video not supported in this browser — exporting PNG instead 🖼️"); exportPNG(); return;
+    setStatus(t("stVideoUnsupported")); exportPNG(); return;
   }
   const mime=["video/mp4","video/webm;codecs=vp9","video/webm"].find(m=>MediaRecorder.isTypeSupported(m))||"";
   const stream=cv.captureStream(30);
@@ -1227,11 +1240,11 @@ function exportVideo(){
   const ext=mime.includes("mp4")?"mp4":"webm";
   rec.onstop=()=>{
     download(new Blob(chunks,{type:mime||"video/webm"}),`my-jar-generator-${state.format}.${ext}`);
-    setStatus(`Video exported (.${ext})! 🎬⬇`);
+    setStatus(t("stVideoDone"));
   };
   const DURATION=4200, BLANK_HOLD=$("#blankPage").checked?1400:0;
   const t0=performance.now();
-  setStatus("Recording your jars filling up… 🎬");
+  setStatus(t("stRecording"));
   rec.start();
   (function frame(now){
     const t=now-t0;
@@ -1248,7 +1261,7 @@ function exportVideo(){
 $("#exportBtn").addEventListener("click",()=> state.exportType==="video" ? exportVideo() : exportPNG());
 $("#exportTop").addEventListener("click",()=>{
   document.querySelector('[aria-label="Export image and video"]').scrollIntoView({behavior:"smooth"});
-  setStatus("Pick a format, then hit Export! 🚀");
+  setStatus(t("stPickFormat"));
 });
 
 /* ---------- share / template link ---------- */
@@ -1258,13 +1271,13 @@ function templateLink(){
   return location.origin+location.pathname+"#"+btoa(unescape(encodeURIComponent(JSON.stringify(data))));
 }
 $("#copyLink").addEventListener("click",async()=>{
-  try{ await navigator.clipboard.writeText(templateLink()); setStatus("Template link copied! 🔗"); }
-  catch(e){ setStatus("Copy failed — link is in the address bar after Export."); location.hash=templateLink().split("#")[1]; }
+  try{ await navigator.clipboard.writeText(templateLink()); setStatus(t("stLinkCopied")); }
+  catch(e){ setStatus(t("stCopyFailed")); location.hash=templateLink().split("#")[1]; }
 });
 $("#shareBtn").addEventListener("click",async()=>{
   const url=templateLink();
-  if(navigator.share){ try{ await navigator.share({title:"My Jar Generator",text:"Fill my jars! 🫙",url}); }catch(e){} }
-  else { try{ await navigator.clipboard.writeText(url); setStatus("Share link copied! 📲"); }catch(e){} }
+  if(navigator.share){ try{ await navigator.share({title:"My Jar Generator",text:t("shareText"),url}); }catch(e){} }
+  else { try{ await navigator.clipboard.writeText(url); setStatus(t("stShareCopied")); }catch(e){} }
 });
 (function loadFromHash(){
   if(location.hash.length<10){
@@ -1303,6 +1316,14 @@ function applyLang(code){
   }
   document.documentElement.lang=lang;
   document.querySelectorAll("[data-i18n]").forEach(el=>{ el.textContent=t(el.dataset.i18n); });
+  document.querySelectorAll("[data-i18n-html]").forEach(el=>{ el.innerHTML=t(el.dataset.i18nHtml); });
+  const sub=$("#boardSub");
+  if(Object.values(I18N).some(d=>d.boardSubDefault===sub.value)) sub.value=t("boardSubDefault");
+  const ci=PALETTE.findIndex(([hex])=>hex===state.color);
+  if(ci>=0) $("#colorName").textContent=COLOR_I18N[lang][ci];
+  updateExportLabel();
+  $("#presetTitle").textContent=PRESET_UI[lang].title;
+  $("#presetHint").textContent=PRESET_UI[lang].hint;
   document.querySelectorAll("#langs button").forEach(b=>b.classList.toggle("active",b.dataset.lang===lang));
   try{ localStorage.setItem("jar-lang",lang); }catch(e){}
   render();
@@ -1320,13 +1341,13 @@ $("#soundBtn").addEventListener("click",()=>{
   if(soundMode===0){           // everything on
     $("#optMusic").checked=true; $("#optSound").checked=true;
     btn.textContent="🎶"; ensureAudio(); pop(3);
-    setStatus("🎶 Music + jar sounds ON");
+    setStatus(t("stSoundAll"));
   } else if(soundMode===1){    // music off, jar sounds stay
     $("#optMusic").checked=false; stopMusic();
-    btn.textContent="🎵✕"; setStatus("🎵✕ Music OFF — jar sounds still on");
+    btn.textContent="🎵✕"; setStatus(t("stSoundMusicOff"));
   } else {                     // everything off
     $("#optMusic").checked=false; $("#optSound").checked=false; stopMusic();
-    btn.textContent="🔇"; setStatus("🔇 All sound OFF — click again to turn everything back on");
+    btn.textContent="🔇"; setStatus(t("stSoundOff"));
   }
 });
 
@@ -1346,7 +1367,7 @@ $("#logoJar").addEventListener("click",()=>{
   $("#logoOverflowFx").style.display=over?"":"none";
   $("#logoSparkles").style.display=over?"none":"";
   pop(logoLevel);
-  if(over) setStatus("💗 The logo jar overflowed… ahegao! 💗");
+  if(over) setStatus(t("stLogo"));
 });
 updateExportLabel();
 </script>
