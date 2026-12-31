@@ -279,6 +279,49 @@
     .remove,.add-jar{opacity:.9;width:26px;height:26px}
     .label{font-size:16px}
   }
+  /* === slime liquid v3: glossy, thick drips, foam dome, puddle === */
+  .liquid{background:
+      radial-gradient(circle 5px at 30% 78%,rgba(255,255,255,.5) 98%,transparent),
+      radial-gradient(circle 3.5px at 66% 58%,rgba(255,255,255,.45) 98%,transparent),
+      radial-gradient(circle 6px at 80% 84%,rgba(255,255,255,.4) 98%,transparent),
+      linear-gradient(100deg,rgba(255,255,255,.38) 0 14%,transparent 30%),
+      linear-gradient(180deg,var(--c2) 0%,var(--c1) 55%,var(--c1) 100%);
+    box-shadow:inset 0 -14px 18px rgba(0,0,0,.14),inset 0 8px 12px rgba(255,255,255,.35)}
+  .liquid .wave{height:30px;top:-15px;box-shadow:inset 0 6px 8px rgba(255,255,255,.65);
+    animation-duration:3.6s}
+  .liquid .wave.w2{animation-duration:2.6s}
+  .liquid .spark{position:absolute;color:rgba(255,255,220,.95);font-size:11px;z-index:2;
+    animation:sparkTwinkle 1.9s ease-in-out infinite alternate;text-shadow:0 0 6px rgba(255,255,180,.9)}
+  .liquid .spark.s1{left:24%;top:34%}.liquid .spark.s2{left:68%;top:56%;animation-delay:.6s;font-size:9px}
+  .liquid .spark.s3{left:46%;top:74%;animation-delay:1.1s;font-size:8px}
+  @keyframes sparkTwinkle{from{opacity:.25;transform:scale(.7) rotate(0)}to{opacity:1;transform:scale(1.15) rotate(24deg)}}
+  .liquid i{border:1.5px solid rgba(255,255,255,.75);background:radial-gradient(circle at 32% 30%,rgba(255,255,255,.95),rgba(255,255,255,.15) 60%);
+    animation-duration:2.8s}
+  .cell.wobble .liquid{animation-duration:1s}
+  /* thick glossy overflow: dome + teardrop drips + puddle */
+  .foam{width:92px;height:34px;top:-6px}
+  .foam i{box-shadow:inset 3px 5px 7px rgba(255,255,255,.75),inset -3px -5px 7px rgba(0,0,0,.12)}
+  .foam i:nth-child(1){left:-2px;top:12px;width:36px;height:24px}
+  .foam i:nth-child(2){left:26px;top:0;width:42px;height:32px}
+  .foam i:nth-child(3){right:-2px;top:13px;width:34px;height:23px}
+  .drips{width:92px;height:82px;top:10px}
+  .drips i{width:15px;border-radius:8px 8px 999px 999px;opacity:.97;
+    background:linear-gradient(100deg,rgba(255,255,255,.55) 0 26%,transparent 45%),var(--c1);
+    box-shadow:inset -3px -6px 8px rgba(0,0,0,.14)}
+  .drips i:after{content:"";position:absolute;left:50%;bottom:-7px;transform:translateX(-50%);
+    width:19px;height:19px;border-radius:50%;background:inherit;
+    box-shadow:inset 3px 4px 6px rgba(255,255,255,.6)}
+  .drips i:nth-child(1){left:0;height:56px}
+  .drips i:nth-child(2){right:1px;height:70px}
+  .drips i:nth-child(3){left:38px;height:42px;width:13px}
+  .drips i{animation:dripSlime 2.8s cubic-bezier(.45,0,.3,1) infinite}
+  @keyframes dripSlime{0%{transform:scaleY(.72)}42%{transform:scaleY(1.1)}58%{transform:scaleY(1.04)}
+    78%{transform:scaleY(.96)}100%{transform:scaleY(.72)}}
+  .puddle{width:104px;height:17px;opacity:.75;
+    background:radial-gradient(ellipse at 38% 32%,rgba(255,255,255,.75),transparent 46%),var(--c1);
+    box-shadow:0 2px 5px rgba(0,0,0,.12)}
+  body[data-overflow="liquid"] .cell.level-5 .drips i:nth-child(1){height:72px}
+  body[data-overflow="liquid"] .cell.level-5 .drips i:nth-child(2){height:86px}
   @media(max-width:1180px){main{grid-template-columns:1fr 1fr}.board-panel{grid-column:1/-1;order:-1}}
   @media(max-width:680px){main{grid-template-columns:1fr;padding:12px}.logo h1{font-size:24px}
     #boardTitle{font-size:24px}.jar-wrap{width:68px}.quick{display:none}}
@@ -714,7 +757,7 @@ function render(){
           <path d="M40 6 L34 26 L46 40 L36 58" fill="none" stroke="rgba(255,255,255,.9)" stroke-width="1"/>
         </svg>
         <div class="jar">
-          <div class="liquid" style="height:${jar.level*20}%;--c1:${shade(c,-28)};--c2:${shade(c,42)}"><span class="wave"></span><span class="wave w2"></span><i></i><i></i><i></i><i></i></div>
+          <div class="liquid" style="height:${jar.level*20}%;--c1:${shade(c,-28)};--c2:${shade(c,42)}"><span class="wave"></span><span class="wave w2"></span><span class="spark s1">✦</span><span class="spark s2">✦</span><span class="spark s3">✦</span><i></i><i></i><i></i><i></i></div>
           <div class="shine"></div><div class="shine2"></div>
         </div>
         <div class="puddle" style="--c1:${c}"></div>
@@ -916,16 +959,32 @@ function drawBoard(ctx,W,H,progress,blank){
     const overflowing = levelFrac>=.99 && jar.level===5;
     if(overflowing && state.overflow!=="lid"){
       // liquid pouring out: foam over the rim, drips down the sides, puddle
-      ctx.fillStyle=shade(c,42);
-      [[-.34,.2],[0,.26],[.34,.19]].forEach(([fx,r])=>{
+      // glossy slime dome over the rim
+      const dome=ctx.createLinearGradient(0,y-jarH*.22,0,y+jarH*.1);
+      dome.addColorStop(0,shade(c,70)); dome.addColorStop(1,c);
+      ctx.fillStyle=dome;
+      [[-.36,.24],[0,.32],[.36,.23]].forEach(([fx,r])=>{
         ctx.beginPath(); ctx.arc(cx+jarW*fx,y+2,jarW*r,0,7); ctx.fill();
       });
-      ctx.fillStyle=c; ctx.globalAlpha=.92;
-      [[-.46,.62],[.46,.74],[0,.4]].forEach(([fx,len])=>{
-        roundRect(ctx,cx+jarW*fx-jarW*.07,y,jarW*.14,jarH*len,99); ctx.fill();
+      ctx.fillStyle="rgba(255,255,255,.75)";
+      [[-.42,-.1],[ -.05,-.2],[.3,-.08]].forEach(([fx,fy])=>{
+        ctx.beginPath(); ctx.ellipse(cx+jarW*fx,y+jarH*fy,jarW*.09,jarW*.045,-.5,0,7); ctx.fill();
       });
-      ctx.globalAlpha=.6;
-      ctx.beginPath(); ctx.ellipse(cx,y+jarH+8,jarW*.68,jarW*.12,0,0,7); ctx.fill();
+      // thick teardrop drips with glossy highlight
+      [[-.48,.66],[.48,.8],[0,.46]].forEach(([fx,len])=>{
+        const dx=cx+jarW*fx, dw=jarW*.17, dh=jarH*len;
+        ctx.fillStyle=c; ctx.globalAlpha=.97;
+        roundRect(ctx,dx-dw/2,y,dw,dh,99); ctx.fill();
+        ctx.beginPath(); ctx.arc(dx,y+dh,dw*.62,0,7); ctx.fill();
+        ctx.fillStyle="rgba(255,255,255,.65)";
+        roundRect(ctx,dx-dw*.32,y+dh*.12,dw*.3,dh*.62,99); ctx.fill();
+        ctx.globalAlpha=1;
+      });
+      // glossy puddle
+      ctx.fillStyle=c; ctx.globalAlpha=.72;
+      ctx.beginPath(); ctx.ellipse(cx,y+jarH+9,jarW*.74,jarW*.13,0,0,7); ctx.fill();
+      ctx.fillStyle="rgba(255,255,255,.7)"; ctx.globalAlpha=.8;
+      ctx.beginPath(); ctx.ellipse(cx-jarW*.24,y+jarH+5,jarW*.26,jarW*.05,-.12,0,7); ctx.fill();
       ctx.globalAlpha=1;
     }
     if(overflowing){
@@ -952,6 +1011,11 @@ function drawBoard(ctx,W,H,progress,blank){
       ctx.fillStyle="rgba(255,255,255,.75)";
       [[.28,.72,4],[.62,.45,3],[.78,.8,5],[.44,.25,2.6]].forEach(([fx,fy,r])=>{
         ctx.beginPath(); ctx.arc(x+jarW*fx,ly+lh*fy,r*(jarW/80),0,7); ctx.fill();
+      });
+      ctx.fillStyle="rgba(255,255,220,.95)";
+      ctx.font=`${Math.max(11,jarW*.17)}px serif`; ctx.textAlign="center";
+      [[.26,.4],[.7,.62],[.48,.82]].forEach(([fx,fy])=>{
+        if(lh>jarH*.24) ctx.fillText("✦",x+jarW*fx,ly+lh*fy);
       });
     }
     ctx.fillStyle="rgba(255,255,255,.65)";
