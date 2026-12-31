@@ -282,6 +282,33 @@
     .remove,.add-jar{opacity:.9;width:26px;height:26px}
     .label{font-size:16px}
   }
+  /* liquid/foam/drips adapt to bottle type */
+  body[data-jar="wide"] .foam{width:94px;top:9px}
+  body[data-jar="wide"] .foam i:nth-child(1){width:36px}body[data-jar="wide"] .foam i:nth-child(2){left:30px;width:38px}body[data-jar="wide"] .foam i:nth-child(3){width:34px}
+  body[data-jar="wide"] .drips{width:90px;top:19px}
+  body[data-jar="wide"] .drips i:nth-child(3){left:40px}
+  body[data-jar="wide"] .puddle{width:100px}
+  body[data-jar="wide"] .shine{height:46px;left:11px}
+  body[data-jar="wide"] .liquid:before{height:12px}
+  body[data-jar="potion"] .jar{border-radius:30px 30px 34px 34px/40px 40px 28px 28px}
+  body[data-jar="potion"] .liquid{border-radius:0 0 30px 30px}
+  body[data-jar="potion"] .liquid:before{left:6%;width:88%;height:11px}
+  body[data-jar="potion"] .foam{width:54px;top:8px}
+  body[data-jar="potion"] .foam i:nth-child(1){width:22px;height:16px}body[data-jar="potion"] .foam i:nth-child(2){left:15px;width:26px;height:21px}body[data-jar="potion"] .foam i:nth-child(3){width:20px;height:15px}
+  body[data-jar="potion"] .drips{width:66px;top:18px}
+  body[data-jar="potion"] .drips i{width:9px}
+  body[data-jar="potion"] .drips i:nth-child(1){left:0;height:38px}body[data-jar="potion"] .drips i:nth-child(2){right:0;height:48px}body[data-jar="potion"] .drips i:nth-child(3){left:28px;height:24px}
+  body[data-jar="potion"] .puddle{width:76px}
+  body[data-jar="potion"] .shine{height:52px;left:8px;width:9px}
+  body[data-jar="mini"] .liquid:before{height:10px;top:-5px}
+  body[data-jar="mini"] .foam{width:64px;top:19px}
+  body[data-jar="mini"] .foam i:nth-child(1){width:24px;height:16px}body[data-jar="mini"] .foam i:nth-child(2){left:19px;width:27px;height:20px}body[data-jar="mini"] .foam i:nth-child(3){width:22px;height:15px}
+  body[data-jar="mini"] .drips{width:62px;top:28px;height:52px}
+  body[data-jar="mini"] .drips i{width:9px}
+  body[data-jar="mini"] .drips i:nth-child(1){height:32px}body[data-jar="mini"] .drips i:nth-child(2){height:42px}body[data-jar="mini"] .drips i:nth-child(3){left:26px;height:21px}
+  body[data-jar="mini"] .puddle{width:70px;height:11px}
+  body[data-jar="mini"] .shine{height:38px;left:7px;width:8px}
+  body[data-jar="mini"] .cell.level-5 .lid{top:10px}
   /* === popular presets modal === */
   #presetDialog{max-width:860px}
   #presetDialog .preset-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -1109,7 +1136,10 @@ function drawBoard(ctx,W,H,progress,blank){
   const rows=Math.ceil(n/cols);
   const top=pad*1.55+W*.085, bottom=H-pad*1.5;
   const cellW=(W-pad*2)/cols, cellH=(bottom-top)/rows;
-  const jarW=Math.min(cellW*.62,cellH*.52), jarH=jarW*1.22;
+  const jarType=document.body.dataset.jar||"mason";
+  const typeScale={mason:[1,1.22],wide:[1.14,1.02],potion:[.9,1.3],mini:[.8,1.14]}[jarType]||[1,1.22];
+  const jarW=Math.min(cellW*.62,cellH*.52)*typeScale[0], jarH=jarW*typeScale[1];
+  const jarRadius=jarType==="potion"?jarW*.42:jarW*.16;
 
   jars.forEach((jar,i)=>{
     const cx=pad+cellW*(i%cols)+cellW/2;
@@ -1144,9 +1174,9 @@ function drawBoard(ctx,W,H,progress,blank){
     }
     // glass
     ctx.fillStyle="rgba(235,250,248,.55)";
-    roundRect(ctx,x,y,jarW,jarH,jarW*.16); ctx.fill();
+    roundRect(ctx,x,y,jarW,jarH,jarRadius); ctx.fill();
     // liquid (clipped)
-    ctx.save(); roundRect(ctx,x+3,y+3,jarW-6,jarH-6,jarW*.14); ctx.clip();
+    ctx.save(); roundRect(ctx,x+3,y+3,jarW-6,jarH-6,Math.max(6,jarRadius-3)); ctx.clip();
     if(levelFrac>0){
       const lh=(jarH-8)*levelFrac, ly=y+jarH-4-lh;
       const lg=ctx.createLinearGradient(0,ly,0,y+jarH);
@@ -1163,7 +1193,7 @@ function drawBoard(ctx,W,H,progress,blank){
     roundRect(ctx,x+jarW*.13,y+jarH*.1,jarW*.14,jarH*.62,99); ctx.fill();
     ctx.restore();
     ctx.strokeStyle="rgba(95,125,130,.9)"; ctx.lineWidth=Math.max(3,jarW*.045);
-    roundRect(ctx,x,y,jarW,jarH,jarW*.16); ctx.stroke();
+    roundRect(ctx,x,y,jarW,jarH,jarRadius); ctx.stroke();
     // lid (tilted when overflowing)
     ctx.save();
     ctx.translate(cx,y-jarH*.045);
