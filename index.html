@@ -137,7 +137,7 @@
   .drips i{position:absolute;top:0;width:11px;border-radius:0 0 999px 999px;background:var(--c1,var(--liquid));opacity:.92}
   .drips i:nth-child(1){left:2px;height:42px}.drips i:nth-child(2){right:3px;height:54px}.drips i:nth-child(3){left:33px;height:28px}
   .puddle{display:none;position:absolute;bottom:-4px;left:50%;transform:translateX(-50%);width:88px;height:14px;border-radius:50%;
-    background:var(--c1,var(--liquid));opacity:.55;z-index:0}
+    background:var(--c1,var(--liquid));opacity:.34;z-index:0;box-shadow:inset 6px 3px 4px rgba(255,255,255,.55)}
   .cell.level-5 .puddle{display:block}
   .foam{display:none;position:absolute;top:2px;left:50%;transform:translateX(-50%);width:80px;height:26px;z-index:3;pointer-events:none}
   .foam i{position:absolute;border-radius:50%;background:var(--c2,var(--liquid));opacity:.95}
@@ -154,14 +154,14 @@
   body[data-overflow="liquid"] .cell.level-5 .drips i:nth-child(1){height:64px;width:15px}
   body[data-overflow="liquid"] .cell.level-5 .drips i:nth-child(2){height:76px;width:15px}
   body[data-overflow="liquid"] .cell.level-5 .drips i:nth-child(3){height:48px;width:14px}
-  body[data-overflow="liquid"] .cell.level-5 .puddle{width:104px;height:17px;opacity:.7}
+  body[data-overflow="liquid"] .cell.level-5 .puddle{width:104px;height:17px;opacity:.45}
   /* broken jar */
   .cracks{display:none;position:absolute;inset:10px 4px 20px;z-index:6;pointer-events:none}
   .cell.broken .cracks{display:block}
   .cell.broken .jar{transform:translateX(-50%) rotate(-3deg);filter:saturate(.75)}
   .cell.broken .lid{transform:translateX(-62%) rotate(-13deg)}
   .leak{display:none;position:absolute;bottom:-5px;left:58%;width:64px;height:13px;border-radius:50%;
-    background:var(--c1,var(--liquid));opacity:.6;z-index:0}
+    background:var(--c1,var(--liquid));opacity:.34;z-index:0;box-shadow:inset 5px 3px 4px rgba(255,255,255,.55)}
   .cell.broken .leak{display:block}
   @keyframes pop{0%{transform:scale(.4);opacity:0}100%{transform:scale(1);opacity:1}}
   .cross{display:none;position:absolute;inset:8px 2px 22px;z-index:6;pointer-events:none}
@@ -1152,8 +1152,10 @@ function drawBoard(ctx,W,H,progress,blank){
     // puddle + overflow
     const overflowing = levelFrac>=.99 && jar.level===5;
     if(overflowing && state.overflow!=="lid"){
-      ctx.fillStyle=c; ctx.globalAlpha=.6;
-      ctx.beginPath(); ctx.ellipse(cx,y+jarH+8,jarW*.68,jarW*.12,0,0,7); ctx.fill();
+      ctx.fillStyle=shade(c,30); ctx.globalAlpha=.38;
+      ctx.beginPath(); ctx.ellipse(cx,y+jarH+7,jarW*.6,jarW*.095,0,0,7); ctx.fill();
+      ctx.fillStyle="rgba(255,255,255,.5)"; ctx.globalAlpha=.5;
+      ctx.beginPath(); ctx.ellipse(cx-jarW*.18,y+jarH+5,jarW*.22,jarW*.035,-.08,0,7); ctx.fill();
       ctx.globalAlpha=1;
     }
     if(overflowing){
@@ -1161,7 +1163,7 @@ function drawBoard(ctx,W,H,progress,blank){
       ctx.fillText(overflowIcons(),cx,y-jarH*.14);
     }
     if(jar.broken && !blank){
-      ctx.fillStyle=c; ctx.globalAlpha=.6;
+      ctx.fillStyle=shade(c,30); ctx.globalAlpha=.38;
       ctx.beginPath(); ctx.ellipse(cx+jarW*.42,y+jarH+7,jarW*.5,jarW*.1,0,0,7); ctx.fill();
       ctx.globalAlpha=1;
     }
@@ -1189,12 +1191,12 @@ function drawBoard(ctx,W,H,progress,blank){
     roundRect(ctx,x,y,jarW,jarH,jarRadius); ctx.stroke();
     if(overflowing && state.overflow!=="lid"){
       // foam over the rim + drips running down the outside of the glass
-      ctx.fillStyle=c; ctx.globalAlpha=.92;
+      ctx.fillStyle=shade(c,28); ctx.globalAlpha=.95;
       [[-.52,.55],[.52,.68],[-.18,.34]].forEach(([fx,len])=>{
         roundRect(ctx,cx+jarW*fx-jarW*.06,y+jarH*.02,jarW*.12,jarH*len,99); ctx.fill();
         ctx.beginPath(); ctx.arc(cx+jarW*fx,y+jarH*(.02+len),jarW*.075,0,7); ctx.fill();
       });
-      ctx.globalAlpha=1; ctx.fillStyle=shade(c,42);
+      ctx.globalAlpha=1; ctx.fillStyle=shade(c,68);
       [[-.34,.2],[0,.26],[.34,.19]].forEach(([fx,r])=>{
         ctx.beginPath(); ctx.arc(cx+jarW*fx,y+2,jarW*r,0,7); ctx.fill();
       });
